@@ -8,13 +8,13 @@ Constraints, intrinsic content size, UIStackView, frames, safe area. Junior · 2
 
 Auto Layout is a constraint-based layout system: you describe relationships between views ("16 pt below the title, as wide as the card"), and a solver turns them into frames on every layout pass. With frame-based layout you compute and assign every rectangle yourself.
 
-[Full answer →](https://irbisa.com/topic/uikit-layout/#q-3101)
+[Full answer →](https://irbisa.com/topic/uikit-layout/what-is-auto-layout/)
 
 ### 2. What is the Auto Layout constraint equation, and what are layout anchors?
 
 Every constraint is a linear equation `item1.attribute = multiplier × item2.attribute + constant`, where the relation can also be `≤` or `≥`. Layout anchors (`topAnchor`, `widthAnchor`, …) are the type-safe way to build that equation.
 
-[Full answer →](https://irbisa.com/topic/uikit-layout/#q-63115)
+[Full answer →](https://irbisa.com/topic/uikit-layout/what-is-the-auto-layout-constraint-equation/)
 
 ### 3. How many constraints does a view need before its layout is unambiguous?
 
@@ -78,7 +78,7 @@ Leading and trailing follow the reading direction, so the layout mirrors automat
 
 `UIStackView` arranges its subviews in a row or a column and creates the constraints between them for you: you set `axis`, `distribution`, `alignment` and `spacing`, and constrain only the stack itself.
 
-[Full answer →](https://irbisa.com/topic/uikit-layout/#q-3103)
+[Full answer →](https://irbisa.com/topic/uikit-layout/what-is-uistackview-and-what-are-its-advantages-and-drawbacks/)
 
 ### 9. In a horizontal `UIStackView` every item came out the same width and the icon is stretched to the row's height. Which two properties are wrong?
 
@@ -90,13 +90,13 @@ Leading and trailing follow the reading direction, so the layout mirrors automat
 
 Intrinsic content size is the size a view wants from its own content: a label's text, a button's title plus insets. Content hugging resists growing beyond it, compression resistance resists shrinking below it, and the view with the lower priority gives way first.
 
-[Full answer →](https://irbisa.com/topic/uikit-layout/#q-3102)
+[Full answer →](https://irbisa.com/topic/uikit-layout/what-is-intrinsic-content-size/)
 
 ### 11. What do `@IBDesignable` and `@IBInspectable` do, and what do teams use instead of live rendering today?
 
 `@IBInspectable` exposes a custom view's property in Interface Builder's Attributes inspector, and `@IBDesignable` makes Interface Builder build the view and render it on the canvas. Today UIKit views are usually previewed with the `#Preview` macro (Xcode 15+) instead.
 
-[Full answer →](https://irbisa.com/topic/uikit-layout/#q-63119)
+[Full answer →](https://irbisa.com/topic/uikit-layout/what-do-ibdesignable-and-ibinspectable-do/)
 
 ### 12. What are constraint priorities, and why do people use 999 instead of 1000 for a constraint that must hold?
 
@@ -139,7 +139,7 @@ The edge is the view's literal bounds, `layoutMarginsGuide` is the bounds minus 
 
 `setNeedsLayout()` marks a view as needing layout in the next update cycle, `layoutIfNeeded()` performs any pending layout right now, and `layoutSubviews()` is the method UIKit calls during that layout; you call the first two and override the third.
 
-[Full answer →](https://irbisa.com/topic/uikit-layout/#q-3106)
+[Full answer →](https://irbisa.com/topic/uikit-layout/what-is-the-difference-between-setneedslayout-layoutifneeded-and-layoutsubviews/)
 
 ### 16. A layout must change when some state flips. Do you change the `constant`, swap active constraints, or change a priority?
 
@@ -197,7 +197,7 @@ Constrain the field's bottom to `view.keyboardLayoutGuide.topAnchor`. Since iOS 
 
 Size classes are coarse traits (`.compact` or `.regular`) for the width and height your view actually gets. Branch on `traitCollection.horizontalSizeClass`, not on the device: an iPad app in Split View or a narrow window gets a compact width.
 
-[Full answer →](https://irbisa.com/topic/uikit-layout/#q-63113)
+[Full answer →](https://irbisa.com/topic/uikit-layout/what-are-size-classes/)
 
 ### 23. How do you handle device rotation in a UIKit layout?
 

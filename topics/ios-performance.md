@@ -8,25 +8,25 @@ ARC, retain cycles, Instruments, main thread, image and table optimization. Seni
 
 ARC frees a class instance the moment its strong reference count drops to zero, using retain and release calls the compiler inserts. A garbage collector finds unreachable objects at runtime instead: it costs pauses or background work, but it also frees reference cycles, which ARC never does.
 
-[Full answer →](https://irbisa.com/topic/ios-performance/#q-3501)
+[Full answer →](https://irbisa.com/topic/ios-performance/how-does-arc-work-in-swift/)
 
 ### 2. What is the difference between the stack and the heap, and which Swift values live where?
 
 The stack is per-thread memory where allocating is just moving a pointer and everything is freed when the function returns. The heap is shared memory allocated through `malloc`: slower, and for class instances also reference-counted.
 
-[Full answer →](https://irbisa.com/topic/ios-performance/#q-63515)
+[Full answer →](https://irbisa.com/topic/ios-performance/what-is-the-difference-between-the-stack-and-the-heap/)
 
 ### 3. What is a retain cycle, where does it come from in iOS code, and how do you break it?
 
 A retain cycle is two or more objects holding strong references to each other, so no count ever reaches zero and all of them leak. You break it by making one link `weak` or `unowned`, usually the back reference.
 
-[Full answer →](https://irbisa.com/topic/ios-performance/#q-3502)
+[Full answer →](https://irbisa.com/topic/ios-performance/what-is-a-retain-cycle-where-does-it-come-from-in-ios-code/)
 
 ### 4. Which Xcode debugging tools do you use day to day, and what is each one for: breakpoints, LLDB, the view debugger and the Memory Graph?
 
 Breakpoints and LLDB stop the app and let you inspect its state, the Debug View Hierarchy explains layout, the Memory Graph finds leaks, and the scheme's runtime checks catch bugs that only show up while the app runs.
 
-[Full answer →](https://irbisa.com/topic/ios-performance/#q-63522)
+[Full answer →](https://irbisa.com/topic/ios-performance/which-xcode-debugging-tools-do-you-use-day-to-day/)
 
 ### 5. Which of the four closures in this view controller create a retain cycle, and which ones only delay deallocation?
 
@@ -81,13 +81,13 @@ The run loop retains the scheduled timer and the timer retains its target, `self
 
 A leak is memory the app no longer needs but never frees. The Leaks instrument reports only objects nothing can reach, which in practice means retain cycles, while most real growth is still reachable from a cache, an array or a singleton and shows up only in Allocations and the Memory Graph.
 
-[Full answer →](https://irbisa.com/topic/ios-performance/#q-63514)
+[Full answer →](https://irbisa.com/topic/ios-performance/what-is-a-memory-leak-in-an-ios-app/)
 
 ### 8. How should an iOS app react to a memory warning, and why use `NSCache` instead of a `Dictionary`?
 
 Free everything you can rebuild (image caches, decoded data, the heavy state of screens that are not visible), because the system may kill the process next. `NSCache` does much of this for you: it evicts on its own under memory pressure, while a `Dictionary` only grows.
 
-[Full answer →](https://irbisa.com/topic/ios-performance/#q-63516)
+[Full answer →](https://irbisa.com/topic/ios-performance/how-should-an-ios-app-react-to-a-memory-warning/)
 
 ### 9. Memory climbs to 1.5 GB while this export loop runs and drops the moment it returns. Why, and how do you fix it?
 
@@ -111,7 +111,7 @@ The loop fills an autorelease pool that is drained only when the current run-loo
 
 A decoded image costs width × height × 4 bytes however small the file is, so a 12-megapixel photo takes about 48 MB in memory even as a 2 MB JPEG. Downsampling with ImageIO decodes straight to the display size, so the full bitmap never exists.
 
-[Full answer →](https://irbisa.com/topic/ios-performance/#q-63501)
+[Full answer →](https://irbisa.com/topic/ios-performance/why-do-images-cause-most-memory-problems-in-ios-apps/)
 
 ### 11. The user pops this screen, requests keep firing and `deinit` never prints. What is this `Task` doing?
 
@@ -140,13 +140,13 @@ The `Task` holds `self` strongly for as long as its body runs, and the `for awai
 
 Reproduce the slow case on a real device with a Release build, record it with the template that matches the symptom, and change one thing at a time, comparing the same trace before and after. The Simulator runs on your Mac's CPU, so its timings mean nothing.
 
-[Full answer →](https://irbisa.com/topic/ios-performance/#q-3503)
+[Full answer →](https://irbisa.com/topic/ios-performance/how-do-you-find-a-performance-problem-with-instruments-instead-of-guessing/)
 
 ### 13. What is the difference between a hang and a hitch, and how do you keep the main thread responsive?
 
 A hitch is a frame shown late: visible stutter in a scroll or animation. A hang is the main thread blocked for 250 ms or more, so taps get no response. Both usually mean too much work on the main thread; the fix is to move it off and keep each frame within budget.
 
-[Full answer →](https://irbisa.com/topic/ios-performance/#q-3504)
+[Full answer →](https://irbisa.com/topic/ios-performance/what-is-the-difference-between-a-hang-and-a-hitch/)
 
 ### 14. How do you make a `UITableView` or `UICollectionView` scroll smoothly?
 
@@ -164,7 +164,7 @@ Offscreen rendering is the GPU drawing a layer subtree into a separate buffer an
 
 Symbolicate the report with the dSYM of that exact build, then read the exception type and the crashed thread's stack. The exception type tells you what kind of bug it is before you even open the code.
 
-[Full answer →](https://irbisa.com/topic/ios-performance/#q-63518)
+[Full answer →](https://irbisa.com/topic/ios-performance/users-report-crashes-you-cannot-reproduce/)
 
 ### 17. What does `EXC_BAD_ACCESS` mean, and which Xcode tools help you find its cause?
 
@@ -188,7 +188,7 @@ Pick a few user-visible numbers and measure them in two places: performance test
 
 Your app only describes each frame: at the end of a run-loop turn it commits the changed layer tree to the render server, a separate process that renders it on the GPU and runs the animations. An animation already handed over keeps running even while your main thread is blocked.
 
-[Full answer →](https://irbisa.com/topic/ios-performance/#q-63510)
+[Full answer →](https://irbisa.com/topic/ios-performance/how-does-core-animation-turn-your-ui-changes-into-a-frame/)
 
 ### 21. Xcode's memory gauge shows 480 MB, Allocations shows 90 MB, and the app still gets killed for memory. Which number is real?
 
@@ -200,13 +200,13 @@ The gauge. The system's memory limit applies to `phys_footprint` (all dirty plus
 
 Measure cold launch to the first frame on real devices, then cut the two phases separately: the work `dyld` and the runtime do before `main`, and your own code from `main` until the first screen is drawn. Apple's target is a first frame in about 400 ms.
 
-[Full answer →](https://irbisa.com/topic/ios-performance/#q-3506)
+[Full answer →](https://irbisa.com/topic/ios-performance/how-do-you-measure-and-reduce-app-launch-time/)
 
 ### 23. QA says the app drains the battery. How do you find the cause, and what do you actually change?
 
 Energy goes into waking the hardware (the cellular radio, GPS, the GPU and the CPU) more than into running code, so the fixes are about doing work less often and in batches. Measure on a device first, because the cause is usually one subsystem left running.
 
-[Full answer →](https://irbisa.com/topic/ios-performance/#q-63503)
+[Full answer →](https://irbisa.com/topic/ios-performance/qa-says-the-app-drains-the-battery/)
 
 ### 24. The app's download size grows with every release. How do you find what takes the space and cut it?
 

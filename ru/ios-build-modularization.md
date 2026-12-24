@@ -14,13 +14,13 @@ Target описывает один продукт сборки (приложен
 
 Берите самую старую версию iOS, на которой ещё сидит заметная доля ваших пользователей (обычно текущий мажорный релиз минус один-два), а новые API вызывайте за проверками `if #available` и аннотациями `@available`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/#q-67322)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/how-do-you-choose-an-apps-minimum-deployment-target/)
 
 ### 3. Что такое сертификат подписи, provisioning profile и entitlements, и как они связаны между собой?
 
 Сертификат доказывает, кто подписал приложение, entitlements перечисляют возможности, которые приложение заявляет (push, App Groups, общий Keychain), а provisioning profile представляет собой подписанное Apple разрешение, связывающее App ID, сертификаты, entitlements и (для разработки и Ad Hoc) конкретные устройства.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/#q-67317)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/what-are-a-signing-certificate-a-provisioning-profile-and-entitlements/)
 
 ### 4. Чем отличаются CocoaPods, Carthage и Swift Package Manager, и почему большинство команд перешли на SPM?
 
@@ -57,7 +57,7 @@ print(loadItem(id: nil))
 
 Система сборки Xcode превращает таргеты в граф зависимых задач, а затем для каждого таргета компилирует исходники, обрабатывает ресурсы, линкует один бинарник, собирает бандл, запускает скриптовые фазы и подписывает результат, причём параллельно везде, где позволяет граф.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/#q-67323)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/what-happens-when-you-press-build-in-xcode-from-the-task-graph-to-the-signed/)
 
 ### 8. Чем в `Package.swift` отличаются target, product и package dependency, и почему другой пакет не может импортировать ваш таргет?
 
@@ -69,7 +69,7 @@ Target задаёт один модуль, product определяет то, ч
 
 SwiftPM собирает требования к версиям от всех пакетов графа и выбирает одну версию на пакет (самую новую, которая удовлетворяет всем), а затем записывает точные версии и ревизии в `Package.resolved`. Именно закоммиченный файл заставляет каждую машину собирать один и тот же граф.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/#q-67304)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/how-does-swift-package-manager-resolve-dependency-versions/)
 
 ### 10. Что такое XCFramework и почему он заменил fat-фреймворки, собранные через `lipo`?
 
@@ -93,13 +93,13 @@ App thinning означает, что App Store собирает из вашей
 
 `PrivacyInfo.xcprivacy` представляет собой plist в составе приложения или SDK, который объявляет, какие данные собираются, есть ли трекинг, через какие домены он идёт и зачем вызываются API из списка «required reason». App Store Connect помечает сборку, которая использует эти API без объявленной причины, и выпустить её нельзя, пока причина не объявлена.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/#q-67320)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/what-is-a-privacy-manifest-privacyinfo-xcprivacy/)
 
 ### 14. Как сборка попадает из Xcode в App Store и что по пути происходит в TestFlight и на App Review?
 
 Вы архивируете Release-сборку, подписываете её для дистрибуции и загружаете в App Store Connect, где она обрабатывается и может уйти тестировщикам TestFlight; затем вы привязываете её к версии приложения, отправляете на App Review и выпускаете вручную, автоматически или поэтапно.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/#q-67319)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/how-does-a-build-get-from-xcode-to-the-app-store/)
 
 ### 15. Как настроить CI/CD для iOS-приложения и как решить подпись кода на CI-машине?
 
@@ -139,19 +139,19 @@ let package = Package(
 
 Прежде чем винить компилятор, докажите, что пересобирается: правка одной строки, которая стоит минут, гораздо чаще упирается в граф зависимостей (что-то заставляет пересобираться много файлов или модулей), чем в один медленный файл.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/#q-67308)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/a-one-line-change-in-a-feature-module-costs-twelve-minutes-to-build/)
 
 ### 19. Все типы фича-пакета стали `public` только ради того, чтобы приложение собралось: чего это стоит и что модуль должен выставлять наружу?
 
 `public` означает обещание, а не удобство: каждый публичный символ становится API, который придётся поддерживать работающим, а широкая поверхность позволяет любому файлу приложения лезть во внутренности модуля, и это ровно та связность, от которой модуль должен был защищать.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/#q-67310)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/every-type-in-a-feature-package-ended-up-public-just-to-make-the-app-compile/)
 
 ### 20. Checkout должен открывать редактор адреса из Profile, а Profile должен открывать платёжный экран из Checkout, и SwiftPM отвергает цикл: как его разорвать?
 
 Ни одна фича не импортирует другую: вынесите нужный им контракт в интерфейсный модуль, от которого зависят обе, а реализации пусть связывает composition root приложения.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/#q-67311)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-build-modularization/checkout-must-open-profiles-address-editor-and-profile-must-open-checkouts/)
 
 ### 21. Что такое ABI stability и module stability и к чему обязывает SDK включённый `BUILD_LIBRARY_FOR_DISTRIBUTION`?
 

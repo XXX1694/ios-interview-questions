@@ -8,7 +8,7 @@ Publisher, Subscriber, операторы, Subjects, мост с async/await. Se
 
 Combine представляет собой реактивный фреймворк Apple (iOS 13+): `Publisher` выдаёт значения во времени и затем одно завершение, операторы преобразуют этот поток, а `Subscriber` в конце цепочки запрашивает и получает значения.
 
-[Полный ответ →](https://irbisa.com/ru/topic/combine/#q-3601)
+[Полный ответ →](https://irbisa.com/ru/topic/combine/what-is-combine-and-how-do-publisher-subscriber-and-operators-fit-together/)
 
 ### 2. Чем `PassthroughSubject` отличается от `CurrentValueSubject`?
 
@@ -84,13 +84,13 @@ final class FeedViewController: UIViewController {
 
 `merge` перемешивает значения одного типа из нескольких паблишеров; `combineLatest` при изменении любого входа выдаёт кортеж из последних значений каждого; `zip` склеивает значения по порядковому номеру и выдаёт, только когда у каждого входа есть новое значение.
 
-[Полный ответ →](https://irbisa.com/ru/topic/combine/#q-3603)
+[Полный ответ →](https://irbisa.com/ru/topic/combine/what-is-the-difference-between-merge-combinelatest-and-zip/)
 
 ### 9. Чем `flatMap` отличается от `switchToLatest` и что из них нужно полю поиска?
 
 `flatMap` держит живыми все внутренние паблишеры и сливает их результаты, поэтому медленный старый запрос может затереть более новый; `map` с последующим `switchToLatest` отменяет предыдущий внутренний паблишер при новом значении, и именно это нужно полю поиска.
 
-[Полный ответ →](https://irbisa.com/ru/topic/combine/#q-63601)
+[Полный ответ →](https://irbisa.com/ru/topic/combine/what-is-the-difference-between-flatmap-and-switchtolatest/)
 
 ### 10. Что выведет этот код и как сохранить поток живым после ошибки?
 
@@ -148,7 +148,7 @@ class BaseViewController: UIViewController {
 
 `Future` является паблишером, который выдаёт ровно одно значение или одну ошибку через колбэк `promise`; он выполняет своё замыкание сразу при создании и кеширует результат, поэтому нужен `Deferred`, чтобы сделать его ленивым и повторяемым.
 
-[Полный ответ →](https://irbisa.com/ru/topic/combine/#q-63607)
+[Полный ответ →](https://irbisa.com/ru/topic/combine/what-is-future-in-combine/)
 
 ### 14. Чем `receive(on:)` отличается от `subscribe(on:)`?
 
@@ -190,13 +190,13 @@ Apple даёт короткий список (`NotificationCenter`, KVO, `Timer`
 
 Таймер запланирован в `RunLoop.Mode.default`, а пока палец тащит scroll view, главный run loop работает в режиме tracking, и таймеры режима default не срабатывают; запланируйте его с `in: .common`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/combine/#q-63610)
+[Полный ответ →](https://irbisa.com/ru/topic/combine/why-does-a-timer-publish-countdown-freeze-while-the-user-scrolls/)
 
 ### 18. Как Combine и async/await работают вместе и когда Combine всё ещё лучший инструмент?
 
 Паблишер становится `AsyncSequence` через `.values`, а асинхронная работа становится паблишером через `Deferred { Future { ... } }` или субъект, который наполняется из `Task`; Combine по-прежнему лучше там, где нужно комбинировать несколько потоков во времени.
 
-[Полный ответ →](https://irbisa.com/ru/topic/combine/#q-3605)
+[Полный ответ →](https://irbisa.com/ru/topic/combine/how-do-combine-and-async-await-interoperate/)
 
 ### 19. Пайплайн Combine выдаёт два значения и замолкает. Как найти место, где останавливаются события?
 
@@ -214,7 +214,7 @@ Apple даёт короткий список (`NotificationCenter`, KVO, `Timer`
 
 Backpressure означает, что подписчик сообщает паблишеру через `Subscribers.Demand`, сколько значений готов принять; `sink` и `assign` сразу запрашивают `.unlimited`, так что протокол фактически выключен и каждое значение проталкивается насквозь.
 
-[Полный ответ →](https://irbisa.com/ru/topic/combine/#q-63611)
+[Полный ответ →](https://irbisa.com/ru/topic/combine/what-is-backpressure-in-combine/)
 
 ### 22. Как написать собственный оператор Combine и когда нужны свои `Publisher` и `Subscription`?
 

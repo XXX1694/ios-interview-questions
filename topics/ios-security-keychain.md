@@ -8,7 +8,7 @@ Data protection classes, ATS and TLS, certificate pinning, biometrics, jailbreak
 
 The Keychain is an encrypted database of small secrets that the system keeps for you: apps reach it only through the `SecItem` API, and every item is encrypted with keys protected by the device passcode and the Secure Enclave.
 
-[Full answer →](https://irbisa.com/topic/ios-security-keychain/#q-71601)
+[Full answer →](https://irbisa.com/topic/ios-security-keychain/what-is-the-keychain-on-ios-how-is-it-protected/)
 
 ### 2. Can you hide an API key in `Info.plist` or an `.xcconfig` file? Where should a secret the app relies on actually live?
 
@@ -20,7 +20,7 @@ No. Everything in the `.ipa` ships to every user: `Info.plist` is a readable fil
 
 Create an `LAContext`, call `canEvaluatePolicy` to check that biometrics are available and enrolled, then call `evaluatePolicy` with a reason string. Face ID also needs `NSFaceIDUsageDescription` in `Info.plist`.
 
-[Full answer →](https://irbisa.com/topic/ios-security-keychain/#q-71604)
+[Full answer →](https://irbisa.com/topic/ios-security-keychain/how-do-you-add-face-id-touch-id-to-an-app-with-localauthentication/)
 
 ### 4. How do runtime permissions work on iOS: what happens if `NSCameraUsageDescription` is missing, and what can the app do after the user taps Don't Allow?
 
@@ -68,7 +68,7 @@ The token is saved as `kSecAttrAccessibleWhenUnlocked`, so a background sync on 
 
 ATS rejects the TLS handshake because the server is below Apple's minimum: TLS 1.2 or later, a forward-secret ECDHE cipher, and a certificate signed with SHA-256 on an RSA key of 2048+ bits or an ECC key of 256+ bits. Browsers are more lenient, so they connect.
 
-[Full answer →](https://irbisa.com/topic/ios-security-keychain/#q-71607)
+[Full answer →](https://irbisa.com/topic/ios-security-keychain/an-https-request-fails-with-1200-and-9802-in-the-log-yet-the-same-url-loads/)
 
 ### 9. Find the bug: pinning works in the test, but a proxy with a user-installed CA can still read the app's traffic.
 
@@ -167,7 +167,7 @@ They set what the system demands before it decrypts the item: `.userPresence` ac
 
 Ship the next key's pin before you need it: every release pins the current key and a pre-generated backup, so the server can switch to the backup and old builds keep connecting. The rotation is planned around the oldest app version still in use, not the certificate's expiry date.
 
-[Full answer →](https://irbisa.com/topic/ios-security-keychain/#q-71614)
+[Full answer →](https://irbisa.com/topic/ios-security-keychain/you-pin-the-servers-public-key/)
 
 ### 19. What are DeviceCheck and App Attest, and what does each one let your server verify?
 

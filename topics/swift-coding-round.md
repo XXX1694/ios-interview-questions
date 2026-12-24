@@ -8,7 +8,7 @@ Big O, hashing, stacks and queues, two pointers, sliding window, binary search, 
 
 Big O describes how an algorithm's running time or memory grows with the input size n, keeping only the fastest-growing term and dropping constants. In a coding round you state both, as in "O(n) time, O(n) extra space", because a faster solution often pays with memory.
 
-[Full answer →](https://irbisa.com/topic/swift-coding-round/#q-74001)
+[Full answer →](https://irbisa.com/topic/swift-coding-round/what-is-big-o-notation/)
 
 ### 2. How does a `Set` or a `Dictionary` turn two-sum, duplicate detection or an anagram check from O(n²) into O(n) in Swift?
 
@@ -124,7 +124,7 @@ Depth-first goes down one branch before backing up, through recursion or an expl
 
 A `Dictionary` from key to node finds an entry in O(1), and a doubly linked list keeps the nodes in order of use, so moving a node to the front and dropping the last one are O(1) pointer updates. A dictionary alone has no order, and an array of keys makes every touch O(n).
 
-[Full answer →](https://irbisa.com/topic/swift-coding-round/#q-74015)
+[Full answer →](https://irbisa.com/topic/swift-coding-round/live-task-implement-an-lru-cache-with-o-1-get-and-put-which-two-structures/)
 
 ### 16. How do you recognise a dynamic programming problem, and how do you go from plain recursion to memoization to a bottom-up table in Swift?
 

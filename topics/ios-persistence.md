@@ -8,13 +8,13 @@ UserDefaults, Keychain, Core Data, SwiftData, FileManager. Middle · 25 question
 
 Pick the lightest store that fits the data: small preferences in `UserDefaults`, secrets in the Keychain, documents and blobs as files, and structured related data in SwiftData or Core Data.
 
-[Full answer →](https://irbisa.com/topic/ios-persistence/#q-3401)
+[Full answer →](https://irbisa.com/topic/ios-persistence/what-persistence-options-does-ios-give-you/)
 
 ### 2. What is `UserDefaults` for, and what must never go in it?
 
 `UserDefaults` is a small key-value store for user preferences, saved as a property list in the app's container and read into memory at launch.
 
-[Full answer →](https://irbisa.com/topic/ios-persistence/#q-63416)
+[Full answer →](https://irbisa.com/topic/ios-persistence/what-is-userdefaults-for/)
 
 ### 3. This toggle should be on by default, yet the sound stays off on a fresh install. Why, and how do you fix it?
 
@@ -43,7 +43,7 @@ Nothing was ever written under that key: the `true` in `@AppStorage` is only a f
 
 In the Keychain: the system encrypts it with keys tied to the device and its passcode, while `UserDefaults` is a plain plist that can be read from an unencrypted backup or a jailbroken phone.
 
-[Full answer →](https://irbisa.com/topic/ios-persistence/#q-3404)
+[Full answer →](https://irbisa.com/topic/ios-persistence/where-do-you-store-an-auth-token-on-ios/)
 
 ### 5. Does Keychain data survive deleting the app, and what do accessibility classes and access groups control?
 
@@ -79,19 +79,19 @@ The container directory carries a UUID that can change (restore from a backup, d
 
 Four pieces: `NSManagedObjectModel` is the schema, `NSPersistentStoreCoordinator` connects that model to the store files, `NSManagedObjectContext` is the scratchpad where you fetch and change objects, and `NSPersistentContainer` builds and owns all of them.
 
-[Full answer →](https://irbisa.com/topic/ios-persistence/#q-63418)
+[Full answer →](https://irbisa.com/topic/ios-persistence/what-are-the-parts-of-the-core-data-stack/)
 
 ### 11. SwiftData or Core Data: how are they related, and which do you choose for a new app?
 
 SwiftData is a Swift-native layer over the Core Data engine, with the schema written as `@Model` classes instead of an `.xcdatamodeld` file. Choose it for a new app on iOS 17+, and stay on Core Data for an existing store or for features SwiftData lacks.
 
-[Full answer →](https://irbisa.com/topic/ios-persistence/#q-3403)
+[Full answer →](https://irbisa.com/topic/ios-persistence/swiftdata-or-core-data/)
 
 ### 12. How does a list stay in sync with the store: `NSFetchedResultsController` in UIKit, `@FetchRequest` and `@Query` in SwiftUI?
 
 Each one wraps a fetch request (entity, predicate, sort order) and watches its context for saved changes, so the list updates itself instead of you re-fetching after every write.
 
-[Full answer →](https://irbisa.com/topic/ios-persistence/#q-63419)
+[Full answer →](https://irbisa.com/topic/ios-persistence/how-does-a-list-stay-in-sync-with-the-store/)
 
 ### 13. Find the bug: the customer search crashes for some users while they type a name.
 
@@ -143,7 +143,7 @@ func markAsRead(_ article: Article) {
 
 Do the writing in a context the UI does not read from, and move results across the boundary as identifiers rather than as objects.
 
-[Full answer →](https://irbisa.com/topic/ios-persistence/#q-63401)
+[Full answer →](https://irbisa.com/topic/ios-persistence/importing-twenty-thousand-records-freezes-the-ui/)
 
 ### 17. Every background sync doubles the number of rows in the table. How do you make the import idempotent?
 
@@ -155,7 +155,7 @@ Make the server's identifier the model's identity with a uniqueness constraint, 
 
 Let the framework run a lightweight migration for additive changes, write a custom stage only where existing data must be transformed, and test against real old stores, because a failed migration is a crash on launch.
 
-[Full answer →](https://irbisa.com/topic/ios-persistence/#q-3405)
+[Full answer →](https://irbisa.com/topic/ios-persistence/how-do-you-migrate-a-core-data-or-swiftdata-store-when-the-schema-changes/)
 
 ### 19. How do you unit test code that persists through SwiftData or Core Data?
 
@@ -179,7 +179,7 @@ Deleting rows is not deleting data: you destroy the store file together with its
 
 Choose GRDB or raw SQLite when you need real SQL (FTS5, CTEs, window functions), large write-heavy data or plain value types without faulting; Realm is mostly a legacy choice today.
 
-[Full answer →](https://irbisa.com/topic/ios-persistence/#q-3406)
+[Full answer →](https://irbisa.com/topic/ios-persistence/when-would-you-choose-sqlite-through-grdb-or-realm-over-core-data-or-swiftdata/)
 
 ### 23. A list backed by @Query gets slower as the table grows. What do you check first?
 

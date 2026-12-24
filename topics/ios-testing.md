@@ -8,13 +8,13 @@ XCTest, Swift Testing, XCUITest, test doubles, async tests, snapshots, coverage,
 
 A unit test checks one type in isolation with its dependencies faked and runs in milliseconds; an integration test runs several real pieces together; a UI test drives the built app through its screens the way a user does.
 
-[Full answer →](https://irbisa.com/topic/ios-testing/#q-66917)
+[Full answer →](https://irbisa.com/topic/ios-testing/what-is-the-difference-between-unit-integration-and-ui-tests/)
 
 ### 2. What does a good unit test look like, and what is Arrange-Act-Assert?
 
 A good unit test checks one behaviour, is fast and deterministic, and reads in three blocks: Arrange the inputs and fakes, Act by calling the one method under test, Assert on the observable result.
 
-[Full answer →](https://irbisa.com/topic/ios-testing/#q-66918)
+[Full answer →](https://irbisa.com/topic/ios-testing/what-does-a-good-unit-test-look-like/)
 
 ### 3. What does `@testable import` do, and what does it require of the build?
 
@@ -56,19 +56,19 @@ func load(completion: @escaping (Result<Profile, APIError>) -> Void) {
 
 `#expect` records a failure and lets the test continue; `try #require` throws and stops the test, which is right for a precondition such as unwrapping an optional. Both are macros, so a failure shows the value of every sub-expression.
 
-[Full answer →](https://irbisa.com/topic/ios-testing/#q-66902)
+[Full answer →](https://irbisa.com/topic/ios-testing/what-is-the-difference-between-expect-and-require-in-swift-testing/)
 
 ### 7. How does an XCUITest UI test interact with your app, and how is it different from a unit test?
 
 A UI test runs in its own runner process and drives the installed app from outside through the accessibility layer, like a user; it cannot call your code or read its state. It only finds elements, interacts with them and checks what is on screen.
 
-[Full answer →](https://irbisa.com/topic/ios-testing/#q-66921)
+[Full answer →](https://irbisa.com/topic/ios-testing/how-does-an-xcuitest-ui-test-interact-with-your-app/)
 
 ### 8. How does Swift Testing differ from XCTest, and what has to stay in XCTest when you migrate?
 
 Swift Testing replaces `XCTestCase` subclasses and the `XCTAssert` family with `@Test` functions, the `#expect` and `#require` macros and traits, and runs tests in parallel inside one process by default. UI tests and `measure` performance tests have no equivalent and stay in XCTest.
 
-[Full answer →](https://irbisa.com/topic/ios-testing/#q-66903)
+[Full answer →](https://irbisa.com/topic/ios-testing/how-does-swift-testing-differ-from-xctest/)
 
 ### 9. How many test cases does each of these parameterised tests run, and what goes wrong if the two lists passed to `zip` differ in length?
 
@@ -94,7 +94,7 @@ The first runs 9 cases, because two argument collections produce every combinati
 
 All four stand in for a real dependency: a stub returns canned answers, a spy also records its calls, a mock verifies expectations set in advance, and a fake is a working lightweight implementation. Swift has nothing that creates them at run time, so you write or generate them.
 
-[Full answer →](https://irbisa.com/topic/ios-testing/#q-66905)
+[Full answer →](https://irbisa.com/topic/ios-testing/what-are-a-stub-a-spy-a-mock-and-a-fake/)
 
 ### 11. Find the bug: this test fails even though `CheckoutViewModel.confirm()` does call `track("purchase")`.
 
@@ -125,13 +125,13 @@ final class CheckoutViewModel {
 
 `wait(for:timeout:)` blocks the thread it runs on, and in an `async` test that thread belongs to the cooperative pool the awaited work needs, so the test can deadlock; in an `async` test use `await fulfillment(of:timeout:)`, which suspends instead.
 
-[Full answer →](https://irbisa.com/topic/ios-testing/#q-66904)
+[Full answer →](https://irbisa.com/topic/ios-testing/why-does-wait-for-timeout-hang-in-an-async-xctest/)
 
 ### 13. A test calls `load()` on a `@MainActor` view model and asserts right away, but the state is still `.idle`. Why, and how do you fix the test?
 
 `load()` almost certainly starts a `Task` and returns immediately, so the assertion runs before the task body has executed even once. Make the work awaitable and `await` it, instead of sleeping or yielding.
 
-[Full answer →](https://irbisa.com/topic/ios-testing/#q-66906)
+[Full answer →](https://irbisa.com/topic/ios-testing/a-test-calls-load-on-a-mainactor-view-model-and-asserts-right-away-but/)
 
 ### 14. How do you prove an analytics event was never sent, without every run paying a five-second inverted-expectation wait?
 
@@ -168,7 +168,7 @@ It checks for a memory leak: once the test method has returned, nothing but the 
 
 Move the decisions out of the view into a model and unit-test that; then check pixels with snapshot tests and behaviour with XCUITest. Apple ships no API that hands a unit test the rendered SwiftUI view tree.
 
-[Full answer →](https://irbisa.com/topic/ios-testing/#q-66915)
+[Full answer →](https://irbisa.com/topic/ios-testing/how-do-you-test-a-swiftui-view-given-that-you-cannot-inspect-what-body-rendered/)
 
 ### 17. What are snapshot tests, and why do they so often fail on CI with a barely visible diff?
 
@@ -198,13 +198,13 @@ It measures which code regions ran at least once during the tests, and nothing a
 
 Test-driven development means writing a failing test first, then the minimum code that makes it pass, then refactoring with the tests green: red, green, refactor. It pays off most on logic with clear inputs and outputs, and least on layout and exploratory UI.
 
-[Full answer →](https://irbisa.com/topic/ios-testing/#q-66925)
+[Full answer →](https://irbisa.com/topic/ios-testing/what-is-tdd-and-where-does-it-pay-off-in-ios-development-and-where-does-it-not/)
 
 ### 22. How do you set up the test jobs of an iOS pipeline: what runs on every pull request and what on merge or nightly?
 
 Run the fast, deterministic suites on every pull request (unit and integration tests under a Smoke test plan) and move the slow ones (full UI, snapshots, performance) to merge or nightly.
 
-[Full answer →](https://irbisa.com/topic/ios-testing/#q-66926)
+[Full answer →](https://irbisa.com/topic/ios-testing/how-do-you-set-up-the-test-jobs-of-an-ios-pipeline/)
 
 ### 23. Turning on parallel testing took the suite from 20 minutes to 6 and made four tests fail at random. What did parallelism change?
 
@@ -222,4 +222,4 @@ Make it fail on demand first, then change one thing: if a longer wait fixes it, 
 
 Cut a seam at each of those four calls and change nothing else: the goal is an object you can construct in a test without globals, not a rewritten screen.
 
-[Full answer →](https://irbisa.com/topic/ios-testing/#q-66916)
+[Full answer →](https://irbisa.com/topic/ios-testing/a-900-line-view-controller-calls-analyticsmanager-shared-urlsession-shared/)

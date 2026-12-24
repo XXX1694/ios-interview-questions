@@ -92,7 +92,7 @@ Each commit gets a short imperative subject and a body that explains why; with *
 
 A good iOS pull request is small, says why it exists and how it was tested, and shows **screenshots** of each changed screen in light and dark mode and at a large Dynamic Type size; as a reviewer you check behaviour, threading and memory before style.
 
-[Full answer →](https://irbisa.com/topic/ios-git-workflow/#q-75913)
+[Full answer →](https://irbisa.com/topic/ios-git-workflow/what-makes-an-ios-pull-request-easy-to-review/)
 
 ### 14. App Review can take a day or more. How do GitFlow, GitHub flow and trunk-based development cope with that, and which would you choose for an iOS app?
 

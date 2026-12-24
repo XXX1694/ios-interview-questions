@@ -8,7 +8,7 @@ Compositional layout, diffable data sources, cell registration, content configur
 
 Choose a collection view whenever the screen is anything other than one vertical column of full-width rows (grids, carousels, mixed sections) and, since iOS 14, often for plain lists too, because a list configuration gives table-style rows inside it.
 
-[Full answer →](https://irbisa.com/topic/uikit-collections/#q-69317)
+[Full answer →](https://irbisa.com/topic/uikit-collections/when-would-you-choose-uicollectionview-over-uitableview/)
 
 ### 2. Products that are not on sale start showing the SALE badge after some scrolling: what is wrong with this code?
 
@@ -52,7 +52,7 @@ override func tableView(_ tableView: UITableView,
 
 The dequeued cell is a recycled object that still shows the old image, and a request started for its previous item later finishes into it. Clear the image and cancel the load on reuse, and check which item the cell shows before setting a result.
 
-[Full answer →](https://irbisa.com/topic/uikit-collections/#q-69301)
+[Full answer →](https://irbisa.com/topic/uikit-collections/cells-in-a-photo-grid-flash-the-previous-items-image-during-fast-scrolling/)
 
 ### 5. Find the bug: after new songs arrive, tapping the star on a row sometimes favorites a different song.
 
@@ -90,7 +90,7 @@ Flow layout places items in a line and wraps to the next one, so a grid is just 
 
 Because you describe the whole state as a snapshot and UIKit works out the inserts, deletes and moves itself. `reloadData` has no animation and resets every visible cell; `performBatchUpdates` crashes as soon as your index-path arithmetic disagrees with the model.
 
-[Full answer →](https://irbisa.com/topic/uikit-collections/#q-69321)
+[Full answer →](https://irbisa.com/topic/uikit-collections/why-use-a-diffable-data-source-instead-of-reloaddata-or-performbatchupdates/)
 
 ### 8. Should a diffable snapshot hold your model structs or only their ids, and what breaks when it holds the structs?
 

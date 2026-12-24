@@ -8,13 +8,13 @@
 
 Objective-C runtime (`libobjc`) представляет собой библиотеку, которая хранит классы, методы и селекторы как данные во время работы приложения; `[obj doThing]` компилируется в `objc_msgSend(obj, @selector(doThing))`, и реализация ищется только в момент вызова.
 
-[Полный ответ →](https://irbisa.com/ru/topic/objc-runtime-interop/#q-71417)
+[Полный ответ →](https://irbisa.com/ru/topic/objc-runtime-interop/what-is-the-objective-c-runtime/)
 
 ### 2. Что произойдёт, если в Objective-C отправить сообщение `nil`, и как Swift ведёт себя в той же ситуации?
 
 Ничего не произойдёт и ничего не упадёт: `objc_msgSend` первым делом проверяет `nil` и возвращает ноль, то есть `nil`, `0`, `NO` или `0.0`. Swift делает этот случай явным через опционалы: `obj?.run()` пропускается и возвращает опционал; force unwrap от `nil` падает.
 
-[Полный ответ →](https://irbisa.com/ru/topic/objc-runtime-interop/#q-71418)
+[Полный ответ →](https://irbisa.com/ru/topic/objc-runtime-interop/what-happens-when-you-send-a-message-to-nil-in-objective-c/)
 
 ### 3. Чем отличаются `@objc`, `@objcMembers` и `dynamic`, и почему одного `@objc` не хватает для KVO или swizzling?
 
@@ -26,7 +26,7 @@ Objective-C runtime (`libobjc`) представляет собой библио
 
 KVC (key-value coding) читает и записывает свойства по строковому ключу во время выполнения; KVO (key-value observing) уведомляет наблюдателей, когда такое свойство меняется. Из Swift вы вызываете `observe(\.status)` на свойстве `@objc dynamic` и храните токен; для собственных новых моделей вместо этого берут `@Observable`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/objc-runtime-interop/#q-71433)
+[Полный ответ →](https://irbisa.com/ru/topic/objc-runtime-interop/what-are-kvc-and-kvo-how-do-you-observe-a-property-from-swift-with-observe/)
 
 ### 5. Чем категория в Objective-C отличается от class extension, и что будет, если две категории добавят метод с одинаковым именем?
 
@@ -38,13 +38,13 @@ KVC (key-value coding) читает и записывает свойства п�
 
 `+load` выполняется сразу, один раз для каждого класса и каждой категории, где он реализован, при загрузке бинарника и до `main()`; `+initialize` выполняется лениво, прямо перед первым сообщением классу, и наследуется. Swift запрещает переопределять оба метода ошибкой компиляции.
 
-[Полный ответ →](https://irbisa.com/ru/topic/objc-runtime-interop/#q-71421)
+[Полный ответ →](https://irbisa.com/ru/topic/objc-runtime-interop/what-is-the-difference-between-load-and-initialize/)
 
 ### 7. Что означают атрибуты свойств Objective-C `atomic`, `nonatomic`, `strong`, `weak`, `copy` и `assign`, и делает ли `atomic` свойство потокобезопасным?
 
 Они говорят компилятору, как синтезировать аксессоры: `strong` удерживает объект, `weak` не удерживает и становится `nil`, `copy` хранит копию, `assign` хранит значение как есть, а `atomic` (по умолчанию) делает атомарным каждый отдельный get или set. Это не потокобезопасность: `visits += 1` остаётся незащищённым.
 
-[Полный ответ →](https://irbisa.com/ru/topic/objc-runtime-interop/#q-71434)
+[Полный ответ →](https://irbisa.com/ru/topic/objc-runtime-interop/what-do-the-objective-c-property-attributes-atomic-nonatomic-strong-weak-copy/)
 
 ### 8. Как добавить хранимое свойство классу, который вам не принадлежит, и чего стоят associated objects?
 
@@ -74,13 +74,13 @@ Extension и категории не умеют добавлять хранен�
 
 Swizzling меняет местами реализации двух селекторов во время работы приложения, и каждый вызов, например, `viewWillAppear:` сначала выполняет ваш код. Работает только для методов, которые вызываются через `objc_msgSend`, и меняет поведение для всего процесса.
 
-[Полный ответ →](https://irbisa.com/ru/topic/objc-runtime-interop/#q-71426)
+[Полный ответ →](https://irbisa.com/ru/topic/objc-runtime-interop/what-is-method-swizzling-how-do-you-do-it-safely/)
 
 ### 13. Что такое `isa`, и как `objc_msgSend` с его помощью, через кеш методов и цепочку суперклассов находит реализацию?
 
 Каждый объект начинается с поля `isa`, которое указывает на его класс; `objc_msgSend` читает его, ищет селектор в кеше методов этого класса, а при промахе идёт по спискам методов вверх по цепочке суперклассов, кладёт найденный `IMP` в кеш и прыгает на него.
 
-[Полный ответ →](https://irbisa.com/ru/topic/objc-runtime-interop/#q-71427)
+[Полный ответ →](https://irbisa.com/ru/topic/objc-runtime-interop/what-is-isa-and-how-does-objc-msgsend-use-it-the-method-cache/)
 
 ### 14. Что выведет этот код, и что KVO делает с объектом, из-за чего вывод именно такой?
 
@@ -144,4 +144,4 @@ Swift-`String` хранит UTF-8 и считает `Character` (графемн�
 
 Новый код пишется на Swift, но Objective-C всё ещё оправдан для перехвата `NSException`, работы с рантаймом вроде `forwardInvocation:` и `+load`, обвязки на Objective-C++ для C++-кода, который C++-интероп Swift не умеет импортировать, и больших легаси-модулей и SDK, которые уже работают.
 
-[Полный ответ →](https://irbisa.com/ru/topic/objc-runtime-interop/#q-71432)
+[Полный ответ →](https://irbisa.com/ru/topic/objc-runtime-interop/in-2026-when-do-you-still-need-objective-c-in-an-ios-codebase/)

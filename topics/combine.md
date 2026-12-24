@@ -8,7 +8,7 @@ Publishers, Subscribers, operators, Subjects, bridging with async/await. Senior 
 
 Combine is Apple's reactive framework (iOS 13+): a `Publisher` emits values over time followed by one completion, operators transform that stream, and a `Subscriber` at the end requests and receives the values.
 
-[Full answer →](https://irbisa.com/topic/combine/#q-3601)
+[Full answer →](https://irbisa.com/topic/combine/what-is-combine-and-how-do-publisher-subscriber-and-operators-fit-together/)
 
 ### 2. What is the difference between `PassthroughSubject` and `CurrentValueSubject`?
 
@@ -84,13 +84,13 @@ The subscription is created in `viewWillAppear`, which runs every time the scree
 
 `merge` interleaves values of the same type from several publishers; `combineLatest` emits a tuple of the latest value from each input whenever any input changes; `zip` pairs values by position and emits only when every input has a new one.
 
-[Full answer →](https://irbisa.com/topic/combine/#q-3603)
+[Full answer →](https://irbisa.com/topic/combine/what-is-the-difference-between-merge-combinelatest-and-zip/)
 
 ### 9. What is the difference between `flatMap` and `switchToLatest`, and which one does a search field need?
 
 `flatMap` keeps every inner publisher alive and merges their results, so a slow old request can overwrite a newer one; `map` followed by `switchToLatest` cancels the previous inner publisher when a new value arrives, which is what a search field needs.
 
-[Full answer →](https://irbisa.com/topic/combine/#q-63601)
+[Full answer →](https://irbisa.com/topic/combine/what-is-the-difference-between-flatmap-and-switchtolatest/)
 
 ### 10. What does this code print, and how do you keep the stream alive after an error?
 
@@ -148,7 +148,7 @@ class BaseViewController: UIViewController {
 
 `Future` is a publisher that delivers exactly one value or one error through its `promise` callback; it runs its closure as soon as it is created and caches the result, so `Deferred` is needed to make it lazy and repeatable.
 
-[Full answer →](https://irbisa.com/topic/combine/#q-63607)
+[Full answer →](https://irbisa.com/topic/combine/what-is-future-in-combine/)
 
 ### 14. What is the difference between `receive(on:)` and `subscribe(on:)`?
 
@@ -190,13 +190,13 @@ Apple ships a short list (`NotificationCenter`, KVO, `Timer`, `URLSession` and y
 
 The timer was scheduled in `RunLoop.Mode.default`, and while a finger drags a scroll view the main run loop runs in tracking mode, so timers in the default mode do not fire; schedule it with `in: .common` instead.
 
-[Full answer →](https://irbisa.com/topic/combine/#q-63610)
+[Full answer →](https://irbisa.com/topic/combine/why-does-a-timer-publish-countdown-freeze-while-the-user-scrolls/)
 
 ### 18. How do Combine and async/await interoperate, and when is Combine still the better tool?
 
 A publisher becomes an `AsyncSequence` through `.values`, and async work becomes a publisher through `Deferred { Future { ... } }` or a subject fed from a `Task`; Combine is still the better tool for time-based composition of several streams.
 
-[Full answer →](https://irbisa.com/topic/combine/#q-3605)
+[Full answer →](https://irbisa.com/topic/combine/how-do-combine-and-async-await-interoperate/)
 
 ### 19. A Combine pipeline emits twice and then goes quiet. How do you find where the events stop?
 
@@ -214,7 +214,7 @@ Three times, because each subscription runs the whole chain again; `share()`, `m
 
 Backpressure means the subscriber tells the publisher how many values it can take through `Subscribers.Demand`; `sink` and `assign` request `.unlimited` up front, so the protocol is effectively switched off and every value is pushed straight through.
 
-[Full answer →](https://irbisa.com/topic/combine/#q-63611)
+[Full answer →](https://irbisa.com/topic/combine/what-is-backpressure-in-combine/)
 
 ### 22. How do you write a custom Combine operator, and when do you need your own `Publisher` and `Subscription`?
 

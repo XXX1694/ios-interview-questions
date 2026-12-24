@@ -8,13 +8,13 @@
 
 Приложение бывает not running (не запущено), inactive (на экране, но без событий), active (на экране и получает события), background (не на экране, код ещё работает) или suspended (в памяти, ничего не выполняет). Между ними его переводят запуск, прерывания, уход из приложения и нехватка памяти.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-lifecycle-background/#q-67125)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-lifecycle-background/what-states-can-an-ios-app-be-in-not-running-inactive-active-background/)
 
 ### 2. Чем `AppDelegate` отличается от `SceneDelegate`, и зачем в iOS 13 жизненный цикл UI перенесли в сцены?
 
 `AppDelegate` отвечает за процесс: запуск, push-токены, события фонового `URLSession`, выбор конфигурации сцены. Каждый `SceneDelegate` владеет одним окном и его жизненным циклом на переднем плане и в фоне. В iOS 13 их разделили, чтобы одно приложение могло показывать несколько окон, каждое в своём состоянии.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-lifecycle-background/#q-67126)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-lifecycle-background/what-is-the-difference-between-appdelegate-and-scenedelegate/)
 
 ### 3. Как отслеживать жизненный цикл приложения в SwiftUI через `scenePhase` и когда всё ещё нужен `@UIApplicationDelegateAdaptor`?
 
@@ -70,7 +70,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 После ухода пользователя приложение получает несколько секунд в фоне, а затем замораживается. Для всего, что дольше, нужен разрешённый механизм: фоновая задача, задача `BGTaskScheduler`, фоновая `URLSession`, push или фоновый режим, используемый строго по назначению.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-lifecycle-background/#q-67104)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-lifecycle-background/how-does-ios-limit-background-work/)
 
 ### 10. Этот код должен дать загрузке завершиться после ухода пользователя из приложения. Что с ним не так?
 
@@ -116,7 +116,7 @@ struct WorkoutTimerView: View {
 
 Зарегистрируйте обработчик до возврата из `didFinishLaunching`, добавьте идентификатор в `Info.plist`, затем вызовите `submit` с `BGAppRefreshTaskRequest` или `BGProcessingTaskRequest`. Когда запускать, решает система, а тихие ошибки в настройке делают так, что задача не запускается никогда.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-lifecycle-background/#q-67105)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-lifecycle-background/how-do-you-schedule-work-with-bgtaskscheduler/)
 
 ### 13. Как протестировать задачу `BGTaskScheduler`, не дожидаясь, пока её запустит система?
 
@@ -128,13 +128,13 @@ struct WorkoutTimerView: View {
 
 Приложение запрашивает у APNs device token и отправляет его на ваш сервер; сервер шлёт JSON-payload для этого токена в APNs по HTTP/2, аутентифицируясь ключом `.p8` или сертификатом, а APNs доставляет его, чтобы iOS показала уведомление или разбудила приложение.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-lifecycle-background/#q-67107)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-lifecycle-background/how-do-push-notifications-work-end-to-end/)
 
 ### 15. Что нужно silent push, чтобы разбудить приложение, и почему он всё равно может не дойти?
 
 В payload нужен `"content-available": 1` и ничего видимого, в запросе нужны `apns-push-type: background` и `apns-priority: 5`, а приложению нужен фоновый режим `remote-notification`. Но даже тогда система считает такой push подсказкой и может задержать или отбросить его.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-lifecycle-background/#q-67108)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-lifecycle-background/what-does-a-silent-push-need-to-wake-your-app/)
 
 ### 16. Найдите баг в этом обработчике silent push: пуш приходит, но когда пользователь открывает приложение, входящие всё ещё устаревшие.
 
@@ -173,7 +173,7 @@ func application(_ application: UIApplication,
 
 Кастомная схема вроде `myapp://` ничем не подтверждена (её может заявить любое приложение, и она не срабатывает, если приложение не установлено), а universal link работает как обычный `https`-URL, который открывает приложение только после того, как iOS проверила домен, а иначе открывает сайт.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-lifecycle-background/#q-67112)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-lifecycle-background/what-is-the-difference-between-universal-links-and-custom-url-schemes/)
 
 ### 20. Universal links открывают нужный экран, пока приложение запущено, но после холодного старта приводят на главный экран. Чего здесь не хватает?
 

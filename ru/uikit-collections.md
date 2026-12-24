@@ -8,7 +8,7 @@ Compositional layout, diffable data source, регистрация ячеек, c
 
 Collection view выбирают всегда, когда экран не сводится к одной вертикальной колонке строк на всю ширину: сетки, карусели, смешанные секции. А начиная с iOS 14 его часто выбирают и для обычных списков, потому что list configuration даёт внутри него строки в стиле таблицы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/uikit-collections/#q-69317)
+[Полный ответ →](https://irbisa.com/ru/topic/uikit-collections/when-would-you-choose-uicollectionview-over-uitableview/)
 
 ### 2. Товары без скидки после небольшого скролла начинают показывать бейдж SALE: что не так с этим кодом?
 
@@ -52,7 +52,7 @@ override func tableView(_ tableView: UITableView,
 
 Ячейка из очереди представляет собой переиспользованный объект, на котором ещё висит старая картинка, а запрос, запущенный для её предыдущего элемента, позже дописывает в неё результат. Очищайте картинку и отменяйте загрузку при переиспользовании, а перед установкой результата проверяйте, какой элемент ячейка показывает сейчас.
 
-[Полный ответ →](https://irbisa.com/ru/topic/uikit-collections/#q-69301)
+[Полный ответ →](https://irbisa.com/ru/topic/uikit-collections/cells-in-a-photo-grid-flash-the-previous-items-image-during-fast-scrolling/)
 
 ### 5. Найдите баг: после прихода новых песен нажатие на звёздочку в строке иногда добавляет в избранное другую песню.
 
@@ -90,7 +90,7 @@ Flow layout раскладывает элементы в строку и пер�
 
 Потому что вы описываете всё состояние снапшотом, а вставки, удаления и перемещения UIKit вычисляет сам. `reloadData` не анимирует и сбрасывает все видимые ячейки; `performBatchUpdates` падает, как только ваша арифметика indexPath разойдётся с моделью.
 
-[Полный ответ →](https://irbisa.com/ru/topic/uikit-collections/#q-69321)
+[Полный ответ →](https://irbisa.com/ru/topic/uikit-collections/why-use-a-diffable-data-source-instead-of-reloaddata-or-performbatchupdates/)
 
 ### 8. Что класть в diffable-снапшот (структуры модели или только их id) и что ломается, если класть структуры?
 

@@ -67,7 +67,7 @@ Specialised layers (`CAShapeLayer`, `CAGradientLayer`, `CATextLayer`, `CAReplica
 
 `CADisplayLink` is a timer synchronised with the display: it calls you once per frame so you can compute that frame's value yourself. Use it only when Core Animation cannot interpolate the thing for you (physics, a live waveform, a custom renderer).
 
-[Full answer →](https://irbisa.com/topic/ios-animations/#q-67212)
+[Full answer →](https://irbisa.com/topic/ios-animations/what-is-cadisplaylink-when-do-you-need-it-instead-of-core-animation/)
 
 ### 7. What does `UIViewPropertyAnimator` give you over `UIView.animate`, and how do you drive one from a pan gesture?
 
@@ -183,4 +183,4 @@ Animating `transform`, `opacity`, `position` or `bounds` of an already drawn lay
 
 Profile a release build on the device with the Animation Hitches template in Instruments: it attributes each hitch to the commit phase in your process or to the render phase in the render server. Commit-side means main-thread work; render-side means the layer tree is expensive to draw.
 
-[Full answer →](https://irbisa.com/topic/ios-animations/#q-67215)
+[Full answer →](https://irbisa.com/topic/ios-animations/an-animation-hitches-on-a-real-iphone/)

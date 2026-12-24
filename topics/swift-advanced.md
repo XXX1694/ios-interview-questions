@@ -8,19 +8,19 @@ Generics, opaque types, property wrappers, result builders, key paths. Middle ·
 
 `Codable` is `Encodable & Decodable`: conform a type and the compiler generates the code that maps its stored properties to and from JSON (or another format) by name. When names differ, you rename keys with a `CodingKeys` enum or set a key decoding strategy.
 
-[Full answer →](https://irbisa.com/topic/swift-advanced/#q-2606)
+[Full answer →](https://irbisa.com/topic/swift-advanced/what-does-codable-do/)
 
 ### 2. What are generics in Swift, and what can a `where` clause express that angle brackets cannot?
 
 Generics let you write one function or type that works with any type meeting some constraints, while the compiler still checks every use: no `Any`, no casts. A `where` clause adds constraints on associated types and relations between type parameters.
 
-[Full answer →](https://irbisa.com/topic/swift-advanced/#q-2601)
+[Full answer →](https://irbisa.com/topic/swift-advanced/what-are-generics-in-swift/)
 
 ### 3. What is an associated type, what limits does it put on a protocol, and what do primary associated types change?
 
 An associated type is a placeholder type inside a protocol that each conforming type fills in, like `Element` in `Collection`. It makes the protocol generic, so the protocol name alone no longer describes one complete type.
 
-[Full answer →](https://irbisa.com/topic/swift-advanced/#q-62615)
+[Full answer →](https://irbisa.com/topic/swift-advanced/what-is-an-associated-type-what-limits-does-it-put-on-a-protocol/)
 
 ### 4. Which line in this code does not compile, and what does conditional conformance have to do with it?
 
@@ -45,7 +45,7 @@ The third `print`. `Box` is `Equatable` only `where Value: Equatable`, and `Toke
 
 `some Shape` is an opaque type: one specific concrete type that the compiler knows and hides from the reader. `any Shape` is an existential: a box that can hold a value of any conforming type, and a different one each time.
 
-[Full answer →](https://irbisa.com/topic/swift-advanced/#q-2602)
+[Full answer →](https://irbisa.com/topic/swift-advanced/what-is-the-difference-between-some-and-any-in-swift/)
 
 ### 6. This function does not compile. Why, and how would you fix it?
 
@@ -70,7 +70,7 @@ func makeShape(rounded: Bool) -> some Shape {
 
 `@escaping` says the closure may be called after the function returns, because it is stored or handed to asynchronous work. Non-escaping is the default because a closure that cannot outlive the call is cheaper and safer: it cannot create a retain cycle.
 
-[Full answer →](https://irbisa.com/topic/swift-advanced/#q-62602)
+[Full answer →](https://irbisa.com/topic/swift-advanced/what-does-escaping-mean/)
 
 ### 8. What does `@autoclosure` do, and why do `&&`, `??` and `assert` take their arguments that way?
 
@@ -82,13 +82,13 @@ func makeShape(rounded: Bool) -> some Shape {
 
 A key path is a compile-time-checked reference to a property, written `\User.name`, that you can store and pass around and later use to read, or write, that property on any instance.
 
-[Full answer →](https://irbisa.com/topic/swift-advanced/#q-2605)
+[Full answer →](https://irbisa.com/topic/swift-advanced/what-are-key-paths-in-swift/)
 
 ### 10. How does a property wrapper work, and how do you write a custom one?
 
 A property wrapper is a type marked `@propertyWrapper` that owns a property's storage: for `@Clamped var volume` the compiler stores a hidden `_volume` and routes every get and set through its `wrappedValue`.
 
-[Full answer →](https://irbisa.com/topic/swift-advanced/#q-2603)
+[Full answer →](https://irbisa.com/topic/swift-advanced/how-does-a-property-wrapper-work/)
 
 ### 11. Find the bug: `finished` ends up lower than the number of completed downloads, although every access to it goes through a lock.
 
@@ -119,7 +119,7 @@ final class DownloadStats: @unchecked Sendable {
 
 A result builder is a type marked `@resultBuilder` whose static `build…` methods the compiler calls to turn the statements of a closure into one value. SwiftUI's `@ViewBuilder` is one. Each kind of control flow works only if the builder implements the matching method.
 
-[Full answer →](https://irbisa.com/topic/swift-advanced/#q-2604)
+[Full answer →](https://irbisa.com/topic/swift-advanced/what-is-a-result-builder/)
 
 ### 13. What is the difference between `Sequence` and `Collection`, and how do you make your own type work in a `for-in` loop?
 
@@ -131,13 +131,13 @@ A `Sequence` only promises that you can step through its elements with an iterat
 
 `#if` is a compile-time condition: code in a false branch is not compiled into the binary at all. `if #available` is a run-time check of the OS version the app is running on, and `@available` marks a declaration so the compiler makes every caller perform that check.
 
-[Full answer →](https://irbisa.com/topic/swift-advanced/#q-62619)
+[Full answer →](https://irbisa.com/topic/swift-advanced/what-is-the-difference-between-if-available-and-available-in-swift/)
 
 ### 15. How do you use Objective-C code from Swift and Swift code from Objective-C in one target, and what cannot cross the boundary?
 
 Objective-C is exposed to Swift through a bridging header (an umbrella header in a framework). Swift is exposed to Objective-C through the generated `YourModule-Swift.h`, but only declarations marked `@objc` on `NSObject` subclasses and types Objective-C can represent.
 
-[Full answer →](https://irbisa.com/topic/swift-advanced/#q-62622)
+[Full answer →](https://irbisa.com/topic/swift-advanced/how-do-you-use-objective-c-code-from-swift-and-swift-code-from-objective-c/)
 
 ### 16. What does this code print, and why does `map` run more often than you might expect?
 
@@ -163,7 +163,7 @@ It prints `start`, then `map 1`, `map 2`, `map 2`, `4`, and the same four lines 
 
 Type erasure hides a value's concrete type behind a wrapper with a fixed type, so different types that conform to the same protocol can be stored and passed as one type. `AnyPublisher`, `AnySequence`, `AnyHashable` and SwiftUI's `AnyView` are all type erasers.
 
-[Full answer →](https://irbisa.com/topic/swift-advanced/#q-62601)
+[Full answer →](https://irbisa.com/topic/swift-advanced/what-is-type-erasure/)
 
 ### 18. How does Swift run generic code, and why can an `any` parameter be slower than a generic one?
 
@@ -175,7 +175,7 @@ The optimiser can specialise a generic function, emitting a copy for each concre
 
 A phantom type is a generic parameter that the type never stores; it exists only so the compiler can tell otherwise identical values apart. `ID<User>` and `ID<Order>` both wrap a `String`, but passing one where the other is expected no longer compiles.
 
-[Full answer →](https://irbisa.com/topic/swift-advanced/#q-62618)
+[Full answer →](https://irbisa.com/topic/swift-advanced/what-is-a-phantom-type/)
 
 ### 20. What are typed throws (`throws(MyError)`), and when should you use them instead of plain `throws`?
 
@@ -187,7 +187,7 @@ Since Swift 6 a function can declare the exact error type it throws, `throws(Par
 
 The underlying buffer is shared between copies until someone writes; before the write, a uniqueness check decides whether the buffer has to be cloned first.
 
-[Full answer →](https://irbisa.com/topic/swift-advanced/#q-62604)
+[Full answer →](https://irbisa.com/topic/swift-advanced/passing-a-big-array-around-in-swift-looks-free/)
 
 ### 22. Find the bug: clearing a copy of this `Playlist` also empties the original.
 
@@ -234,4 +234,4 @@ Suppressing `Copyable` removes implicit copies, so the value has exactly one own
 
 A property wrapper changes how one stored property is read and written at run time. A macro generates code at compile time and can add members, accessors and conformances to a whole declaration. `@Observable` must rewrite every property of a class and add a conformance, which no wrapper can do.
 
-[Full answer →](https://irbisa.com/topic/swift-advanced/#q-62603)
+[Full answer →](https://irbisa.com/topic/swift-advanced/when-do-you-write-a-macro-instead-of-a-property-wrapper/)

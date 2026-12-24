@@ -24,7 +24,7 @@ ScrollView(.horizontal) {
 
 `GeometryReader` передаёт в замыкание предложенный ему размер, но забирает всё это место себе и прижимает контент к верхнему левому углу, поэтому как обычный ребёнок он расталкивает соседей. Используйте его внутри `background` или `overlay` либо возьмите более новый API.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-layout-rendering/#q-69203)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-layout-rendering/when-would-you-use-geometryreader/)
 
 ### 3. Что такое `PreferenceKey` и как ребёнок передаёт значение вверх своим предкам?
 
@@ -42,7 +42,7 @@ ScrollView(.horizontal) {
 
 `UIViewRepresentable` оборачивает UIKit-вью для SwiftUI, а `UIHostingController` оборачивает SwiftUI-вью в вью-контроллер. Размер по умолчанию переходит границу через `intrinsicContentSize`, в SwiftUI через `sizeThatFits(_:uiView:context:)`, а в Auto Layout через `sizingOptions`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-layout-rendering/#q-69222)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-layout-rendering/how-do-you-wrap-a-uikit-view-with-uiviewrepresentable-host-swiftui-in-uikit/)
 
 ### 6. Как работают alignment guides и как с помощью собственного выравнивания выстроить в линию вью из разных строк?
 
@@ -54,7 +54,7 @@ ScrollView(.horizontal) {
 
 По identity SwiftUI отличает «ту же вью, но обновлённую» от «другой вью»: структурная identity берётся из типа вью и её позиции в `body`, а явная из `.id(_:)` и id в `ForEach`. Когда она меняется, старая вью уничтожается, а новая начинает с чистого состояния.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-layout-rendering/#q-69207)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-layout-rendering/what-is-view-identity-in-swiftui-structural-versus-explicit/)
 
 ### 8. Пользователь выбирает другой элемент в сайдбаре, а этот редактор по-прежнему показывает заголовок предыдущего: почему и как это исправить?
 
@@ -82,7 +82,7 @@ SwiftUI хранит `@State` по identity вью и использует на�
 
 Два элемента отдают `ForEach` один и тот же id, и SwiftUI не может сопоставить старые строки с новыми: состояние, фокус и анимации привязываются не к той строке, а один из дубликатов может вообще не отрисоваться. Чинить нужно в данных: id должны быть уникальными и стабильными.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-layout-rendering/#q-69209)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-layout-rendering/swiftui-warns-that-an-id-occurs-multiple-times-in-a-foreach-and-rows-start/)
 
 ### 10. Каждый раз, когда `isHighlighted` меняется, счётчик в этой строке сбрасывается в ноль: что не так с этим хелпером условного модификатора?
 
@@ -214,4 +214,4 @@ struct TagFlow: Layout {
 
 AttributeGraph представляет собой приватный граф зависимостей SwiftUI: состояние, значения environment, входные данные вью, результаты `body` и layout служат узлами, а рёбра фиксируют, кто что читал. Изменение помечает зависимые узлы как «грязные», и следующее обновление пересчитывает только их.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-layout-rendering/#q-69217)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-layout-rendering/what-is-the-attributegraph/)

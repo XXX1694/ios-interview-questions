@@ -8,13 +8,13 @@ Message dispatch, swizzling, bridging, KVO internals, when Objective-C is still 
 
 The Objective-C runtime (`libobjc`) is the library that keeps classes, methods and selectors as data while the app runs; `[obj doThing]` compiles to `objc_msgSend(obj, @selector(doThing))`, which finds the implementation only at the moment of the call.
 
-[Full answer →](https://irbisa.com/topic/objc-runtime-interop/#q-71417)
+[Full answer →](https://irbisa.com/topic/objc-runtime-interop/what-is-the-objective-c-runtime/)
 
 ### 2. What happens when you send a message to `nil` in Objective-C, and how does Swift handle the same situation?
 
 Nothing happens and nothing crashes: `objc_msgSend` checks for `nil` first and returns zero, so you get `nil`, `0`, `NO` or `0.0`. Swift makes the same case explicit with optionals: `obj?.run()` is skipped and gives an optional result; force-unwrapping a `nil` crashes.
 
-[Full answer →](https://irbisa.com/topic/objc-runtime-interop/#q-71418)
+[Full answer →](https://irbisa.com/topic/objc-runtime-interop/what-happens-when-you-send-a-message-to-nil-in-objective-c/)
 
 ### 3. What is the difference between `@objc`, `@objcMembers` and `dynamic`, and why is `@objc` alone not enough for KVO or swizzling?
 
@@ -26,7 +26,7 @@ Nothing happens and nothing crashes: `objc_msgSend` checks for `nil` first and r
 
 KVC (key-value coding) reads and writes properties by a string key at run time; KVO (key-value observing) notifies observers when such a property changes. From Swift you call `observe(\.status)` on an `@objc dynamic` property and keep the token; your own new models use `@Observable` instead.
 
-[Full answer →](https://irbisa.com/topic/objc-runtime-interop/#q-71433)
+[Full answer →](https://irbisa.com/topic/objc-runtime-interop/what-are-kvc-and-kvo-how-do-you-observe-a-property-from-swift-with-observe/)
 
 ### 5. How does an Objective-C category differ from a class extension, and what happens when two categories add a method with the same name?
 
@@ -38,13 +38,13 @@ A category is a named add-on (`@interface UIView (Badge)`) that attaches methods
 
 `+load` runs eagerly, once for every class and category that implements it, when the binary is loaded and before `main()`; `+initialize` runs lazily, just before the first message to the class, and is inherited. Swift rejects both overrides with a compile error.
 
-[Full answer →](https://irbisa.com/topic/objc-runtime-interop/#q-71421)
+[Full answer →](https://irbisa.com/topic/objc-runtime-interop/what-is-the-difference-between-load-and-initialize/)
 
 ### 7. What do the Objective-C property attributes `atomic`, `nonatomic`, `strong`, `weak`, `copy` and `assign` mean, and does `atomic` make a property thread-safe?
 
 They tell the compiler how to synthesise the accessors: `strong` retains, `weak` does not and becomes `nil`, `copy` stores a copy, `assign` stores the raw value, and `atomic` (the default) makes each single get or set atomic. That is not thread safety: `visits += 1` stays unprotected.
 
-[Full answer →](https://irbisa.com/topic/objc-runtime-interop/#q-71434)
+[Full answer →](https://irbisa.com/topic/objc-runtime-interop/what-do-the-objective-c-property-attributes-atomic-nonatomic-strong-weak-copy/)
 
 ### 8. How do you attach a stored property to a class you do not own, and what do associated objects cost?
 
@@ -74,13 +74,13 @@ Before crashing with "unrecognized selector sent to instance", the runtime gives
 
 Swizzling swaps the implementations behind two selectors at run time, so every call to, say, `viewWillAppear:` runs your code first. It works only for methods dispatched through `objc_msgSend` and changes behaviour for the whole process.
 
-[Full answer →](https://irbisa.com/topic/objc-runtime-interop/#q-71426)
+[Full answer →](https://irbisa.com/topic/objc-runtime-interop/what-is-method-swizzling-how-do-you-do-it-safely/)
 
 ### 13. What is `isa`, and how does `objc_msgSend` use it, the method cache and the superclass chain to find an implementation?
 
 Every object starts with an `isa` field that points to its class; `objc_msgSend` reads it, looks the selector up in that class's method cache, and on a miss walks the method lists up the superclass chain, caches the `IMP` it finds and jumps to it.
 
-[Full answer →](https://irbisa.com/topic/objc-runtime-interop/#q-71427)
+[Full answer →](https://irbisa.com/topic/objc-runtime-interop/what-is-isa-and-how-does-objc-msgsend-use-it-the-method-cache/)
 
 ### 14. What does this code print, and what does KVO do to the object that explains the output?
 
@@ -144,4 +144,4 @@ Swift's `String` stores UTF-8 and counts `Character`s (grapheme clusters), while
 
 New code is Swift, but Objective-C still earns its place for catching `NSException`, runtime work such as `forwardInvocation:` and `+load`, Objective-C++ glue to C++ that Swift's interop cannot import, and the large legacy modules and SDKs that already work.
 
-[Full answer →](https://irbisa.com/topic/objc-runtime-interop/#q-71432)
+[Full answer →](https://irbisa.com/topic/objc-runtime-interop/in-2026-when-do-you-still-need-objective-c-in-an-ios-codebase/)

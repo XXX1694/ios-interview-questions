@@ -14,13 +14,13 @@ A target describes one product to build (an app, a framework, a test bundle), a 
 
 Pick the oldest iOS version that still carries a meaningful share of your users (usually the current major release minus one or two), and reach newer APIs behind `if #available` checks and `@available` annotations.
 
-[Full answer →](https://irbisa.com/topic/ios-build-modularization/#q-67322)
+[Full answer →](https://irbisa.com/topic/ios-build-modularization/how-do-you-choose-an-apps-minimum-deployment-target/)
 
 ### 3. What are a signing certificate, a provisioning profile and entitlements, and how do they fit together?
 
 The certificate proves who signed the app, entitlements list the capabilities the app claims (push, App Groups, Keychain sharing), and the provisioning profile is Apple's signed permission that ties an App ID, certificates, entitlements and (for development and Ad Hoc) specific devices together.
 
-[Full answer →](https://irbisa.com/topic/ios-build-modularization/#q-67317)
+[Full answer →](https://irbisa.com/topic/ios-build-modularization/what-are-a-signing-certificate-a-provisioning-profile-and-entitlements/)
 
 ### 4. What is the difference between CocoaPods, Carthage and Swift Package Manager, and why have most teams moved to SPM?
 
@@ -57,7 +57,7 @@ An `.xcconfig` is a plain-text file of build settings assigned to a configuratio
 
 Xcode's build system turns the targets into a dependency graph of tasks, then for each target compiles the sources, processes resources, links one binary, assembles the bundle, runs script phases and code-signs the result, in parallel wherever the graph allows.
 
-[Full answer →](https://irbisa.com/topic/ios-build-modularization/#q-67323)
+[Full answer →](https://irbisa.com/topic/ios-build-modularization/what-happens-when-you-press-build-in-xcode-from-the-task-graph-to-the-signed/)
 
 ### 8. In `Package.swift`, what is the difference between a target, a product and a package dependency, and why can another package not import your target?
 
@@ -69,7 +69,7 @@ A target is one module, a product is what the package exports to other packages,
 
 SwiftPM collects the version requirements of every package in the graph and picks one version per package (the newest that satisfies all of them), then records the exact versions and revisions in `Package.resolved`. Committing that file is what makes every machine build the same graph.
 
-[Full answer →](https://irbisa.com/topic/ios-build-modularization/#q-67304)
+[Full answer →](https://irbisa.com/topic/ios-build-modularization/how-does-swift-package-manager-resolve-dependency-versions/)
 
 ### 10. What is an XCFramework, and why did it replace fat frameworks built with `lipo`?
 
@@ -93,13 +93,13 @@ App thinning means the App Store builds a variant per device from your upload: s
 
 `PrivacyInfo.xcprivacy` is a plist bundled with the app or an SDK that declares what data it collects, whether it tracks, which domains it tracks through and why it calls "required reason" APIs. App Store Connect flags a build that uses those APIs without a declared reason, and you cannot ship it until the reason is declared.
 
-[Full answer →](https://irbisa.com/topic/ios-build-modularization/#q-67320)
+[Full answer →](https://irbisa.com/topic/ios-build-modularization/what-is-a-privacy-manifest-privacyinfo-xcprivacy/)
 
 ### 14. How does a build get from Xcode to the App Store, and what happens in TestFlight and App Review along the way?
 
 You archive a Release build, sign it for distribution and upload it to App Store Connect, where it is processed and can go to TestFlight testers; then you attach it to an app version, submit it for App Review and release it manually, automatically or as a phased rollout.
 
-[Full answer →](https://irbisa.com/topic/ios-build-modularization/#q-67319)
+[Full answer →](https://irbisa.com/topic/ios-build-modularization/how-does-a-build-get-from-xcode-to-the-app-store/)
 
 ### 15. How do you set up CI/CD for an iOS app, and how do you handle code signing on a CI machine?
 
@@ -139,19 +139,19 @@ let package = Package(
 
 Prove what is rebuilding before blaming the compiler: a one-line edit that costs minutes is far more often a dependency-graph problem (something forcing many files or modules to rebuild) than one slow file.
 
-[Full answer →](https://irbisa.com/topic/ios-build-modularization/#q-67308)
+[Full answer →](https://irbisa.com/topic/ios-build-modularization/a-one-line-change-in-a-feature-module-costs-twelve-minutes-to-build/)
 
 ### 19. Every type in a feature package ended up `public` just to make the app compile: what does that cost, and what should the module expose?
 
 `public` is a promise, not a convenience: each public symbol is API you have to keep working, and a wide surface lets any file in the app reach into the module's internals, which is the coupling the module was supposed to prevent.
 
-[Full answer →](https://irbisa.com/topic/ios-build-modularization/#q-67310)
+[Full answer →](https://irbisa.com/topic/ios-build-modularization/every-type-in-a-feature-package-ended-up-public-just-to-make-the-app-compile/)
 
 ### 20. Checkout must open Profile's address editor and Profile must open Checkout's payment sheet, and SwiftPM rejects the cycle: how do you break it?
 
 Neither feature imports the other: move the contract they need into an interface module that both depend on, and let the app's composition root bind the implementations.
 
-[Full answer →](https://irbisa.com/topic/ios-build-modularization/#q-67311)
+[Full answer →](https://irbisa.com/topic/ios-build-modularization/checkout-must-open-profiles-address-editor-and-profile-must-open-checkouts/)
 
 ### 21. What are ABI stability and module stability, and what does turning on `BUILD_LIBRARY_FOR_DISTRIBUTION` commit an SDK to?
 

@@ -8,13 +8,13 @@ UserDefaults, Keychain, Core Data, SwiftData, FileManager. Middle · 25 вопр
 
 Берите самое лёгкое хранилище, которое подходит данным: мелкие настройки кладите в `UserDefaults`, секреты в Keychain, документы и бинарные данные в файлы, структурированные связанные данные в SwiftData или Core Data.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/#q-3401)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/what-persistence-options-does-ios-give-you/)
 
 ### 2. Для чего нужен `UserDefaults` и что в нём хранить нельзя?
 
 `UserDefaults` представляет собой небольшое хранилище «ключ-значение» для пользовательских настроек; оно сохраняется как property list в контейнере приложения и читается в память при запуске.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/#q-63416)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/what-is-userdefaults-for/)
 
 ### 3. Переключатель должен быть включён по умолчанию, но после чистой установки звук не играет. Почему и как это исправить?
 
@@ -43,7 +43,7 @@ final class SoundPlayer {
 
 В Keychain: система шифрует его ключами, привязанными к устройству и его код-паролю, а `UserDefaults` пишет в обычный plist, который читается из незашифрованного бэкапа или на джейлбрейкнутом телефоне.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/#q-3404)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/where-do-you-store-an-auth-token-on-ios/)
 
 ### 5. Переживают ли данные в Keychain удаление приложения и за что отвечают классы доступности и группы доступа?
 
@@ -79,19 +79,19 @@ final class SoundPlayer {
 
 Четыре части: `NSManagedObjectModel` описывает схему, `NSPersistentStoreCoordinator` связывает эту модель с файлами хранилища, `NSManagedObjectContext` служит черновиком, в котором вы получаете и меняете объекты, а `NSPersistentContainer` создаёт их все и владеет ими.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/#q-63418)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/what-are-the-parts-of-the-core-data-stack/)
 
 ### 11. SwiftData или Core Data: как они связаны и что выбрать для нового приложения?
 
 SwiftData представляет собой Swift-нативный слой над движком Core Data, где схема описывается классами с `@Model`, а не файлом `.xcdatamodeld`. Выбирайте его для нового приложения на iOS 17+, а на Core Data оставайтесь при существующем хранилище или когда нужны возможности, которых в SwiftData нет.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/#q-3403)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/swiftdata-or-core-data/)
 
 ### 12. Как список остаётся синхронным с хранилищем: `NSFetchedResultsController` в UIKit, `@FetchRequest` и `@Query` в SwiftUI?
 
 Каждый из них оборачивает запрос (сущность, предикат, порядок сортировки) и следит за сохранёнными изменениями в своём контексте, поэтому список обновляется сам, и вам не нужно перезапрашивать данные после каждой записи.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/#q-63419)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/how-does-a-list-stay-in-sync-with-the-store/)
 
 ### 13. Найдите баг: у части пользователей поиск клиентов падает, пока они вводят имя.
 
@@ -143,7 +143,7 @@ func markAsRead(_ article: Article) {
 
 Пишите в контексте, из которого UI не читает, а результаты передавайте через идентификаторы, а не через объекты.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/#q-63401)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/importing-twenty-thousand-records-freezes-the-ui/)
 
 ### 17. После каждой фоновой синхронизации количество строк в таблице удваивается. Как сделать импорт идемпотентным?
 
@@ -155,7 +155,7 @@ func markAsRead(_ article: Article) {
 
 Для аддитивных изменений пусть фреймворк выполнит lightweight-миграцию, кастомную стадию пишите только там, где нужно преобразовать существующие данные, и тестируйте на реальных старых хранилищах: неудачная миграция означает падение при запуске.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/#q-3405)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/how-do-you-migrate-a-core-data-or-swiftdata-store-when-the-schema-changes/)
 
 ### 19. Как писать юнит-тесты на код, который сохраняет данные через SwiftData или Core Data?
 
@@ -179,7 +179,7 @@ func markAsRead(_ article: Article) {
 
 Выбирайте GRDB или голый SQLite, когда нужен настоящий SQL (FTS5, CTE, оконные функции), большие данные с интенсивной записью или простые value-типы без фолтов; Realm сегодня остаётся в основном унаследованным выбором.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/#q-3406)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-persistence/when-would-you-choose-sqlite-through-grdb-or-realm-over-core-data-or-swiftdata/)
 
 ### 23. Список на `@Query` тормозит всё сильнее по мере роста таблицы. Что проверять в первую очередь?
 

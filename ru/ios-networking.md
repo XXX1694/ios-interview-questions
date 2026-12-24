@@ -8,19 +8,19 @@ URLSession, Codable, async-API, интерцепторы, обработка о�
 
 REST представляет собой соглашение для HTTP API: URL называет ресурс, HTTP-метод говорит, что с ним сделать, а код ответа сообщает клиенту, чем всё закончилось; его первая цифра задаёт класс.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/#q-63315)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/what-is-rest-and-how-do-get-post-put-patch-and-delete-and-the-http-status-codes/)
 
 ### 2. Что происходит, когда приложение делает HTTP-запрос, и как отправить его через `URLSession`?
 
 Система резолвит хост через DNS, открывает TCP- или QUIC-соединение, договаривается о TLS, отправляет метод, заголовки и тело, а затем читает статус, заголовки и тело ответа; в Swift всё это делает один вызов `try await session.data(for:)`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/#q-3301)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/what-happens-when-an-app-makes-an-http-request/)
 
 ### 3. Чем отличаются `URL` и `URLRequest`?
 
 `URL` содержит только адрес (схему, хост, путь и query), а `URLRequest` оборачивает URL всем, что нужно для отправки: HTTP-методом, заголовками, телом, таймаутом и политикой кеширования.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/#q-63316)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/what-is-the-difference-between-url-and-urlrequest/)
 
 ### 4. Чем отличаются задачи data, download и upload в `URLSession`?
 
@@ -32,7 +32,7 @@ Data task возвращает тело ответа в памяти, download t
 
 App Transport Security представляет собой системную политику, из-за которой `URLSession` и `WKWebView` по умолчанию отказываются от небезопасных соединений: обычного HTTP, TLS версии ниже 1.2, а также сертификатов и шифров слабее минимума Apple.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/#q-63318)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/what-is-app-transport-security/)
 
 ### 6. Этот поиск ничего не находит по `"C++ & Swift"`, хотя в браузере тот же текст работает. Что не так со сборкой URL?
 
@@ -77,13 +77,13 @@ final class ImageLoader: NSObject, URLSessionDataDelegate {
 
 Между приложением и `URLSession` ставят один клиент, который собирает запросы из типизированных эндпоинтов, отправляет их, проверяет статус и декодирует тело, и бросает один тип ошибки, чьи кейсы соответствуют тому, что UI делает дальше.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/#q-3302)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/how-would-you-structure-a-networking-layer-on-top-of-urlsession/)
 
 ### 10. Когда использовать `URLSession` напрямую, а когда брать библиотеку вроде Alamofire?
 
 Современный `URLSession` с async/await и `Codable` закрывает потребности большинства приложений в паре сотен строк вашего кода; Alamofire окупается, когда нужны готовые интерцепторы, политики ретраев, валидация, multipart и логирование, а не их написание и тестирование своими силами.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/#q-63320)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/when-would-you-use-urlsession-directly/)
 
 ### 11. Декодирование падает с «Expected date string to be ISO8601-formatted», хотя `created_at` выглядит обычной ISO-датой. Что не нравится `JSONDecoder`?
 
@@ -137,13 +137,13 @@ func fetchProfile(id: Int) async throws -> Profile {
 
 Повторять стоит только те ошибки, которые следующая попытка в принципе может исправить. Разводите попытки экспоненциальной задержкой со случайным разбросом, чтобы поднявшийся сервер не получил все устройства разом.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/#q-63302)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/which-failed-requests-do-you-retry/)
 
 ### 17. Как кешировать HTTP-ответы в iOS и за что отвечают `URLCache`, `Cache-Control` и `ETag`?
 
 `URLCache` работает как HTTP-кеш, встроенный в `URLSession`: `Cache-Control: max-age` позволяет ответить вообще без запроса, а `ETag` даёт перепроверить ответ, и тогда сервер отвечает `304` без тела.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/#q-63301)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/how-do-you-cache-http-responses-on-ios/)
 
 ### 18. Как загрузить файл через `multipart/form-data` с `URLSession`?
 
@@ -155,19 +155,19 @@ func fetchProfile(id: Int) async throws -> Profile {
 
 Хватает двух приёмов: подставлять фейк через протокол, когда вы тестируете собственный клиент, и регистрировать наследника `URLProtocol`, когда нужно прогнать настоящий путь загрузки.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/#q-63306)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/how-do-you-test-code-that-calls-urlsession-without-touching-the-network/)
 
 ### 20. Когда выбирать WebSocket вместо HTTP-запросов и что нужно клиенту на `URLSessionWebSocketTask`?
 
 WebSocket держит одно двустороннее соединение открытым, чтобы сервер мог присылать сообщения сразу, как они появились (котировки, чат, мультиплеер); `URLSessionWebSocketTask` даёт отправку и приём, а цикл чтения, поддержание связи и переподключение вы пишете сами.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/#q-63305)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/when-would-you-use-a-websocket-instead-of-http-requests/)
 
 ### 21. Как работает аутентификация по токенам в приложении и как обновить access-токен, когда много запросов одновременно получили 401?
 
 Приложение отправляет с каждым запросом короткоживущий access-токен (часто JWT) и хранит долгоживущий refresh-токен, чтобы получать новый; когда несколько запросов одновременно получают 401, они должны разделить одно обновление через актор, а затем каждый повторяется один раз.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/#q-3304)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/how-does-token-authentication-work-in-an-app/)
 
 ### 22. Эндпоинт экспорта отдаёт 400 МБ NDJSON, и на старых телефонах `data(for:)` приводит к убийству приложения по памяти. Что вызывать вместо него?
 
@@ -179,7 +179,7 @@ WebSocket держит одно двустороннее соединение о
 
 Пиннинг заставляет приложение принимать сервер, только если в цепочке его сертификата есть ключ, зашитый в приложение, поэтому man-in-the-middle с сертификатом от любого другого доверенного CA (корпоративного прокси, скомпрометированного CA, корневого сертификата, который пользователя уговорили установить) будет отвергнут.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/#q-3306)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-networking/what-is-certificate-pinning-how-do-you-implement-it-on-ios/)
 
 ### 24. Видео на два гигабайта должно докачаться, даже если пользователь вышел из приложения. Как это сделать?
 

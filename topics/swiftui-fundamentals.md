@@ -8,31 +8,31 @@ View protocol, modifiers, layout containers, navigation, lists. Junior · 25 que
 
 SwiftUI is Apple's declarative UI framework: you describe what the screen looks like for the current state, and the framework works out which changes to apply. UIKit is imperative; you create views and then mutate them yourself.
 
-[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/#q-2801)
+[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/what-is-swiftui-and-what-are-its-advantages-and-drawbacks-compared-with-uikit/)
 
 ### 2. What does declarative UI mean, and why are SwiftUI views structs rather than classes?
 
 Declarative means you describe the result (what the screen looks like for a given state) and the framework performs the updates. A SwiftUI view is a cheap struct that describes a piece of UI; it is not the object drawn on screen.
 
-[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/#q-62815)
+[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/what-does-declarative-ui-mean/)
 
 ### 3. What is the `View` protocol, what is `body`, and what does `some View` mean?
 
 `View` is the protocol every SwiftUI view conforms to, and its one requirement is a computed `body` that returns other views. `some View` is an opaque return type: `body` returns one concrete type that the compiler knows, but you never have to spell it out.
 
-[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/#q-62816)
+[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/what-is-the-view-protocol-what-is-body/)
 
 ### 4. What do `@main`, `App` and `Scene` do in a SwiftUI app?
 
 `@main` marks the app's entry point, the `App` protocol describes the app as a whole, and its `body` returns one or more scenes: containers such as `WindowGroup` that the system turns into windows.
 
-[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/#q-62817)
+[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/what-do-main-app-and-scene-do-in-a-swiftui-app/)
 
 ### 5. How do `VStack`, `HStack` and `ZStack` lay out their children, and when do you need `LazyVStack` instead?
 
 `VStack` places children top to bottom, `HStack` from leading to trailing, and `ZStack` layers them back to front. `LazyVStack` and `LazyHStack` lay out the same way but create children only as they come near the screen, which matters for long content in a `ScrollView`.
 
-[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/#q-2802)
+[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/how-do-vstack-hstack-and-zstack-lay-out-their-children/)
 
 ### 6. What does each of these three badges look like, and why does swapping two modifiers change the result?
 
@@ -61,7 +61,7 @@ Badge A is a red box with the text inside default padding, B is a tight red stri
 
 Use a `ViewModifier` to bundle modifiers you apply to any view, such as a card look, and a `ButtonStyle` to style buttons, because it also receives the pressed state and the button's role.
 
-[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/#q-2803)
+[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/how-do-you-write-a-reusable-style-in-swiftui/)
 
 ### 8. You stretched a `Text` with `.frame(maxWidth: .infinity)` and it stayed centred. How do the different alignments in SwiftUI differ?
 
@@ -79,25 +79,25 @@ Use a `ViewModifier` to bundle modifiers you apply to any view, such as a card l
 
 `List` is a scrolling, platform-styled container, and `ForEach` creates one row per element of a collection. SwiftUI matches rows between updates by their `id`, so the id must come from the data and never change, or rows lose their state and animate wrongly.
 
-[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/#q-2805)
+[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/how-do-you-build-a-list-with-foreach/)
 
 ### 11. How do you build a form in SwiftUI with `TextField`, `SecureField`, `Toggle` and `Picker`?
 
 Wrap the controls in a `Form`, which gives them the grouped settings look, and bind each control to state with `$`, as in `TextField("Email", text: $email)`. The control reads and writes that state directly, so there is no delegate or target-action to wire up.
 
-[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/#q-62819)
+[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/how-do-you-build-a-form-in-swiftui-with-textfield-securefield-toggle-and-picker/)
 
 ### 12. How do you present a sheet or an alert in SwiftUI, and when do you use the `item:` form instead of `isPresented:`?
 
 Presentation is a modifier bound to state: set a `Bool` or an optional value and SwiftUI shows the sheet or alert; reset it and the screen goes away. Use `.sheet(item:)` whenever the sheet shows a specific value, such as the tapped row.
 
-[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/#q-62803)
+[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/how-do-you-present-a-sheet-or-an-alert-in-swiftui/)
 
 ### 13. When do you use `LazyVGrid` and when `Grid`, and how do you make the column count follow the screen width?
 
 `LazyVGrid` flows a collection into columns and builds cells lazily, which suits a gallery; `Grid` is an eager table whose rows share column widths, which suits a form or comparison table. `.adaptive(minimum:)` fits as many columns as the width allows.
 
-[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/#q-62811)
+[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/when-do-you-use-lazyvgrid-and-when-grid/)
 
 ### 14. How do you write SwiftUI previews for a view with several states or a service dependency?
 
@@ -115,13 +115,13 @@ Use `List` for long, uniform data: it reuses rows and brings separators, swipe a
 
 Layout is a negotiation: the parent proposes a size, the child picks its own size, and the parent then places the child. The child has the final say, which explains most layout surprises.
 
-[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/#q-62801)
+[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/how-does-swiftui-decide-a-views-size/)
 
 ### 17. How does `NavigationStack` work, and how do you navigate programmatically or from a deep link?
 
 `NavigationStack` keeps its screens as a path of values: `NavigationLink(value:)` appends a value, `.navigationDestination(for:)` turns a value of that type into a screen, and Back removes the last one. Bind the path to state and you navigate by editing an array.
 
-[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/#q-2804)
+[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/how-does-navigationstack-work/)
 
 ### 18. Tapping a row in this list does nothing, and Xcode logs a navigation warning: what is wrong?
 
@@ -201,13 +201,13 @@ The `Task` started in `.onAppear` is not tied to the view, so nothing ever cance
 
 `@ViewBuilder` is a result builder that folds a list of statements into one nested generic view type, which is how `body` can hold several views and an `if` without you writing that type out. `AnyView` erases that type, so SwiftUI can no longer compare the old and new trees structurally.
 
-[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/#q-62802)
+[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/what-is-viewbuilder-doing-behind-the-scenes/)
 
 ### 22. What is the difference between `withAnimation` and the `.animation` modifier, and why was the single-argument `.animation(_:)` deprecated?
 
 `withAnimation` animates every change caused by the state mutation inside its closure, wherever the affected views sit; the `.animation(_:value:)` modifier animates one view's reaction to one named value.
 
-[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/#q-62804)
+[Full answer →](https://irbisa.com/topic/swiftui-fundamentals/what-is-the-difference-between-withanimation-and-the-animation-modifier/)
 
 ### 23. A list row has a star button and a delete button, and tapping either one runs both plus the row's navigation: what is happening?
 

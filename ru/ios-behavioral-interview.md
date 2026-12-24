@@ -8,49 +8,49 @@
 
 Начните с **приложения, которое выпускаете сейчас**, и своей роли в нём, добавьте один прошлый шаг, который объясняет ваш путь, и закончите тем, почему эта iOS-команда подходит под ваши планы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/#q-76401)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/walk-me-through-your-ios-background/)
 
 ### 2. Что заставляет вас искать место за пределами текущей iOS-работы и чем вас зацепила эта компания?
 
 Назовите одну **честную причину** как движение к чему-то, а затем свяжите её с конкретной деталью, которую вы заметили в iOS-продукте этой компании.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/#q-76402)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/what-is-making-you-look-beyond-your-current-ios-job/)
 
 ### 3. Расскажите об iOS-фиче, которой вы гордитесь. За что вы отвечали лично?
 
 Выберите фичу, которая хорошо использовала **возможность платформы**, например виджет, Live Activity или App Intents, и объясните, почему это было важно пользователям, что решили вы и что изменилось после.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/#q-76403)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/tell-me-about-an-ios-feature-you-shipped-that-you-are-proud-of/)
 
 ### 4. Какие ваши iOS-навыки коллеги назвали бы самыми сильными, а какой области вы до сих пор избегаете?
 
 Отвечайте так, как **ответили бы ваши коллеги**: две сильные стороны, в которых на вас полагаются, одна область, которую вы пока отдаёте другим, и что вы делаете, чтобы перестать её отдавать.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/#q-76404)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/which-ios-skills-would-your-teammates-name-as-your-strongest/)
 
 ### 5. Какое вознаграждение вы ожидаете на этой iOS-позиции?
 
 Назовите **вилку из исследования**, а не от текущей зарплаты, и уточните, идёт ли речь о сумме до налогов за год или на руки за месяц и что итог зависит от всего пакета.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/#q-76405)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/what-compensation-do-you-expect-for-this-ios-position/)
 
 ### 6. Есть ли у вас вопросы о нашей iOS-команде или о том, как мы выпускаемся?
 
 Используйте это время, чтобы узнать, **как iOS-приложение собирается и выходит**, и задавайте вопросы, на которые собеседник действительно может ответить: инженеру о коде, менеджеру о приоритетах.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/#q-76406)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/do-you-have-any-questions-about-our-ios-team-or-the-way-we-ship/)
 
 ### 7. Расскажите о самом сложном краше в iOS, который вы отлаживали. Как вы нашли причину?
 
 Выберите краш, который **ни разу не случился на вашем устройстве**, и покажите, как краш-репорты, Instruments и санитайзер привели вас к причине и что теперь не даёт ей вернуться.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/#q-76407)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/tell-me-about-the-toughest-ios-crash-you-have-debugged/)
 
 ### 8. Расскажите о релизе iOS, в котором ваше изменение навредило пользователям. Что вы сделали и что делаете иначе теперь?
 
 Выберите **настоящую ошибку** с ограниченным ущербом, объясните, как вы её сдержали, учитывая, что сборку в App Store нельзя откатить, и закончите защитой, которую добавили.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/#q-76408)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/tell-me-about-an-ios-release-where-your-change-hurt-users/)
 
 ### 9. Расскажите об отказе в App Store прямо перед запуском. Как вы с ним справились?
 
@@ -62,13 +62,13 @@
 
 Опишите спор об архитектуре, в котором вы **сменили мнения на критерии**, принятые обеими сторонами, как его разрешили и какими остались рабочие отношения.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/#q-76410)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/you-and-another-ios-developer-disagreed-about-the-apps-architecture/)
 
 ### 11. Фиче нужны новый entitlement и прохождение App Review. Как вы её оцениваете и что происходит, когда дата под угрозой?
 
 Оценивайте отдельно код и **путь до App Store**, ведь ревью, entitlements и круги в TestFlight добавляют дни, и предупреждайте продакта, как только съезжает любая из частей.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/#q-76411)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/your-feature-needs-a-new-entitlement-and-a-pass-through-app-review/)
 
 ### 12. Дизайнер приносит кастомный контрол, который противоречит Human Interface Guidelines от Apple. Что вы делаете?
 
@@ -80,7 +80,7 @@
 
 Покажите, что умеете **слышать критику, не защищаясь**, и поднимаете проблемы через код и его последствия, и расскажите одну историю, где обратная связь изменила ваши привычки.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/#q-76413)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/how-do-you-take-criticism-in-code-review/)
 
 ### 14. Как ваша команда проживает каждую WWDC и следующий за ней сентябрьский релиз iOS?
 
@@ -92,7 +92,7 @@
 
 Покажите, что вы **учите на практике, а потом автоматизируете**: повторяющаяся ошибка одного человека, сессии, где вы разбирали её вместе, и проверка, после которой её перестаёт делать вся команда.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/#q-76415)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-behavioral-interview/tell-me-about-a-junior-ios-developer-you-coached-to-independence/)
 
 ### 16. Как вы убедили продукт выделить время на миграцию на строгую конкурентность Swift 6 или похожий техдолг в iOS?
 

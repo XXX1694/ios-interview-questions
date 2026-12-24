@@ -20,13 +20,13 @@ Cohesion is how strongly the parts of one type or module belong together; coupli
 
 A `static let shared` plus a `private init()`. Swift creates a static property lazily and exactly once, even when several threads reach it first. The problem is the design: a singleton is global state that any line can reach, so dependencies hide and tests leak into each other.
 
-[Full answer →](https://irbisa.com/topic/ios-design-patterns/#q-75503)
+[Full answer →](https://irbisa.com/topic/ios-design-patterns/how-do-you-implement-a-singleton-in-swift-is-it-thread-safe/)
 
 ### 4. How do you implement the delegate pattern in Swift, and why do Cocoa delegate methods pass the sender and use `will`, `did` and `should`?
 
 Declare a class-bound protocol for the events, give the delegating object a `weak var delegate`, and call it at the right moments. Cocoa's naming makes one delegate reusable and expressive: the sender comes first, `should` methods ask permission, `will` and `did` report before and after.
 
-[Full answer →](https://irbisa.com/topic/ios-design-patterns/#q-75504)
+[Full answer →](https://irbisa.com/topic/ios-design-patterns/how-do-you-implement-the-delegate-pattern-in-swift/)
 
 ### 5. Which SOLID principle does `CachedFeedLoader` break, and what happens to the `feed(from:)` caller?
 
