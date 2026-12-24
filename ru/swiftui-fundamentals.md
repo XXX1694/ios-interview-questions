@@ -8,31 +8,31 @@
 
 SwiftUI представляет собой декларативный UI-фреймворк Apple: вы описываете, как выглядит экран при текущем состоянии, а фреймворк сам решает, какие изменения применить. В императивном UIKit вы создаёте view и затем сами их изменяете.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/#q-2801)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/what-is-swiftui-and-what-are-its-advantages-and-drawbacks-compared-with-uikit/)
 
 ### 2. Что значит «декларативный UI» и почему view в SwiftUI сделаны структурами, а не классами?
 
 Декларативный означает, что вы описываете результат (как выглядит экран при данном состоянии), а обновления выполняет фреймворк. View в SwiftUI устроена как дешёвая структура, которая описывает кусок интерфейса; это не тот объект, что рисуется на экране.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/#q-62815)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/what-does-declarative-ui-mean/)
 
 ### 3. Что такое протокол `View`, что такое `body` и что означает `some View`?
 
 Протоколу `View` соответствует каждая view в SwiftUI, и его единственным требованием служит вычисляемое свойство `body`, возвращающее другие view. `some View` обозначает непрозрачный (opaque) тип возврата: `body` возвращает один конкретный тип, который знает компилятор, но писать его вам не нужно.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/#q-62816)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/what-is-the-view-protocol-what-is-body/)
 
 ### 4. Что делают `@main`, `App` и `Scene` в SwiftUI-приложении?
 
 `@main` отмечает точку входа в приложение, протокол `App` описывает приложение целиком, а его `body` возвращает одну или несколько сцен, то есть контейнеров вроде `WindowGroup`, которые система превращает в окна.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/#q-62817)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/what-do-main-app-and-scene-do-in-a-swiftui-app/)
 
 ### 5. Как `VStack`, `HStack` и `ZStack` раскладывают дочерние view и когда вместо них нужен `LazyVStack`?
 
 `VStack` ставит дочерние view сверху вниз, `HStack` ставит их от leading к trailing, а `ZStack` накладывает их слоями от заднего к переднему. `LazyVStack` и `LazyHStack` раскладывают так же, но создают дочерние view только при приближении к экрану, что важно для длинного контента в `ScrollView`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/#q-2802)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/how-do-vstack-hstack-and-zstack-lay-out-their-children/)
 
 ### 6. Как выглядит каждый из трёх бейджей и почему перестановка двух модификаторов меняет результат?
 
@@ -61,7 +61,7 @@ Text("Sale")
 
 `ViewModifier` нужен, чтобы собрать набор модификаторов для любой view, например вид карточки, а `ButtonStyle` нужен, чтобы стилизовать кнопки, потому что он дополнительно получает состояние нажатия и роль кнопки.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/#q-2803)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/how-do-you-write-a-reusable-style-in-swiftui/)
 
 ### 8. Вы растянули `Text` через `.frame(maxWidth: .infinity)`, а он остался по центру. Чем различаются выравнивания в SwiftUI?
 
@@ -79,25 +79,25 @@ Text("Sale")
 
 `List` служит прокручиваемым контейнером в стиле платформы, а `ForEach` создаёт по строке на каждый элемент коллекции. SwiftUI сопоставляет строки между обновлениями по `id`, поэтому id должен браться из данных и никогда не меняться, иначе строки теряют состояние и анимируются неправильно.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/#q-2805)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/how-do-you-build-a-list-with-foreach/)
 
 ### 11. Как собрать форму в SwiftUI с `TextField`, `SecureField`, `Toggle` и `Picker`?
 
 Оберните контролы в `Form`, который даёт им сгруппированный вид как в настройках, и привяжите каждый контрол к состоянию через `$`, например `TextField("Email", text: $email)`. Контрол сам читает и пишет это состояние, поэтому не нужно подключать делегат или target-action.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/#q-62819)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/how-do-you-build-a-form-in-swiftui-with-textfield-securefield-toggle-and-picker/)
 
 ### 12. Как показать sheet или alert в SwiftUI и когда использовать форму `item:` вместо `isPresented:`?
 
 Показ экрана задаётся модификатором, привязанным к состоянию: установите `Bool` или опциональное значение, и SwiftUI покажет sheet или alert; сбросьте, и экран закроется. Используйте `.sheet(item:)` всякий раз, когда sheet показывает конкретное значение, например нажатую строку.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/#q-62803)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/how-do-you-present-a-sheet-or-an-alert-in-swiftui/)
 
 ### 13. Когда использовать `LazyVGrid`, а когда `Grid`, и как сделать, чтобы число колонок зависело от ширины экрана?
 
 `LazyVGrid` раскладывает коллекцию по колонкам и строит ячейки лениво, что подходит для галереи; `Grid`, неленивая таблица, строки которой делят ширину колонок, подходит для формы или таблицы сравнения. `.adaptive(minimum:)` вмещает столько колонок, сколько позволяет ширина.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/#q-62811)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/when-do-you-use-lazyvgrid-and-when-grid/)
 
 ### 14. Как писать превью SwiftUI для view с несколькими состояниями или с зависимостью от сервиса?
 
@@ -115,13 +115,13 @@ Text("Sale")
 
 Layout устроен как переговоры: родитель предлагает размер, дочерняя view выбирает свой размер, а затем родитель её размещает. Последнее слово за ребёнком, и это объясняет большинство сюрпризов вёрстки.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/#q-62801)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/how-does-swiftui-decide-a-views-size/)
 
 ### 17. Как работает `NavigationStack` и как переходить между экранами из кода или по диплинку?
 
 `NavigationStack` хранит свои экраны как путь (path) из значений: `NavigationLink(value:)` добавляет значение, `.navigationDestination(for:)` превращает значение этого типа в экран, а кнопка «Назад» удаляет последнее. Привяжите path к состоянию, и навигация сводится к изменению массива.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/#q-2804)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/how-does-navigationstack-work/)
 
 ### 18. Тап по строке этого списка ничего не делает, а Xcode пишет предупреждение о навигации: в чём ошибка?
 
@@ -201,13 +201,13 @@ struct StopwatchView: View {
 
 `@ViewBuilder` работает как result builder, который сворачивает список выражений в один вложенный generic-тип view; поэтому в `body` можно написать несколько view и `if`, не выписывая этот тип вручную. `AnyView` стирает этот тип, и SwiftUI больше не может сравнивать старое и новое дерево структурно.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/#q-62802)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/what-is-viewbuilder-doing-behind-the-scenes/)
 
 ### 22. Чем `withAnimation` отличается от модификатора `.animation` и почему одноаргументный `.animation(_:)` объявили устаревшим?
 
 `withAnimation` анимирует все изменения, вызванные мутацией состояния внутри его замыкания, где бы ни находились затронутые view; модификатор `.animation(_:value:)` анимирует реакцию одной view на одно конкретное значение.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/#q-62804)
+[Полный ответ →](https://irbisa.com/ru/topic/swiftui-fundamentals/what-is-the-difference-between-withanimation-and-the-animation-modifier/)
 
 ### 23. В строке списка есть кнопка «звезда» и кнопка удаления, и тап по любой запускает обе плюс навигацию строки: что происходит?
 

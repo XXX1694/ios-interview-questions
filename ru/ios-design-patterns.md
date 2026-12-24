@@ -20,13 +20,13 @@ DRY: у каждого знания есть одно авторитетное �
 
 `static let shared` плюс `private init()`. Swift создаёт статическое свойство лениво и ровно один раз, даже если до него одновременно добираются несколько потоков. Проблема в дизайне: синглтон по сути глобальное состояние, до которого может дотянуться любая строка, поэтому зависимости прячутся, а тесты влияют друг на друга.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-design-patterns/#q-75503)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-design-patterns/how-do-you-implement-a-singleton-in-swift-is-it-thread-safe/)
 
 ### 4. Как реализовать паттерн делегат в Swift и почему методы делегатов в Cocoa передают отправителя и используют `will`, `did` и `should`?
 
 Объявите протокол событий, ограниченный классами, дайте делегирующему объекту `weak var delegate` и вызывайте его в нужные моменты. Соглашения Cocoa делают один делегат переиспользуемым и выразительным: отправитель идёт первым, методы `should` спрашивают разрешения, `will` и `did` сообщают до и после.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-design-patterns/#q-75504)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-design-patterns/how-do-you-implement-the-delegate-pattern-in-swift/)
 
 ### 5. Какой принцип SOLID нарушает `CachedFeedLoader` и что происходит с вызывающей функцией `feed(from:)`?
 

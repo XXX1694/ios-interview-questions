@@ -8,7 +8,7 @@
 
 `Thread` представляет собой обёртку Foundation над POSIX-потоком: вы сами его создаёте, запускаете и отвечаете за его жизнь. В приложениях так делают редко, потому что GCD и Swift Concurrency держат пул переиспользуемых потоков и сами решают, сколько их запускать; это дешевле, и в этом сложнее ошибиться.
 
-[Полный ответ →](https://irbisa.com/ru/topic/gcd-threading/#q-71517)
+[Полный ответ →](https://irbisa.com/ru/topic/gcd-threading/what-is-thread-nsthread/)
 
 ### 2. На каком потоке вызывается completion handler у `URLSession` и как из него обновить UI?
 
@@ -51,7 +51,7 @@ func run() {
 
 Блок, отправленный с `.barrier`, ждёт, пока завершатся все блоки, отправленные в очередь раньше, выполняется один и только потом пропускает следующие блоки. Чтения идут через обычный `sync` и выполняются параллельно, а записи идут через barrier и выполняются эксклюзивно.
 
-[Полный ответ →](https://irbisa.com/ru/topic/gcd-threading/#q-71521)
+[Полный ответ →](https://irbisa.com/ru/topic/gcd-threading/how-does-a-dispatch-barrier-turn-a-concurrent-queue-into-a-reader-writer-lock/)
 
 ### 7. Найдите баг: этот потокобезопасный кэш падает при первом же вызове `image(for:orInsert:)`.
 
@@ -131,7 +131,7 @@ final class UploadRetrier: @unchecked Sendable {
 
 `concurrentPerform(iterations:execute:)` выполняет замыкание N раз параллельно примерно на стольких потоках, сколько ядер, и возвращается после завершения всех итераций. Цикл с `global().async` отправляет N независимых блоков без лимита и без способа их дождаться.
 
-[Полный ответ →](https://irbisa.com/ru/topic/gcd-threading/#q-71524)
+[Полный ответ →](https://irbisa.com/ru/topic/gcd-threading/what-does-dispatchqueue-concurrentperform-do/)
 
 ### 11. Какие локи вы используете в Swift (`NSLock`, `NSRecursiveLock`, `OSAllocatedUnfairLock`, `Mutex`) и почему не голый `os_unfair_lock`?
 
@@ -149,13 +149,13 @@ final class UploadRetrier: @unchecked Sendable {
 
 `b.addDependency(a)` не даёт `b` стать готовой, пока не завершится `a`, даже если они в разных очередях. Отменённая операция всё равно завершается, поэтому зависимые от неё стартуют; каждая операция должна сама проверять, не были ли отменены или не упали ли её зависимости.
 
-[Полный ответ →](https://irbisa.com/ru/topic/gcd-threading/#q-71527)
+[Полный ответ →](https://irbisa.com/ru/topic/gcd-threading/how-do-you-chain-work-with-operation-dependencies/)
 
 ### 14. Когда в кодовой базе на Swift 6 и async/await GCD всё ещё остаётся правильным инструментом?
 
 Когда API просит очередь, когда работа блокирует поток и её нельзя сделать асинхронной, а также для таймеров и источников событий. Общее состояние и обычную фоновую работу отдают акторам и задачам; GCD остаётся на границах.
 
-[Полный ответ →](https://irbisa.com/ru/topic/gcd-threading/#q-71528)
+[Полный ответ →](https://irbisa.com/ru/topic/gcd-threading/in-a-swift-6-codebase-built-on-async-await-when-is-gcd-still-the-right-tool/)
 
 ### 15. Как написать асинхронный подкласс `Operation` и почему очередь застревает, если `isFinished` не поддерживает KVO?
 
@@ -167,7 +167,7 @@ final class UploadRetrier: @unchecked Sendable {
 
 По умолчанию `async` захватывает QoS отправляющего потока, и на очереди без собственного QoS блок выполняется с ним; очередь со своим QoS использует свой. Инверсия приоритетов (работа с высоким QoS ждёт работу с низким) решается автоматически, только если система знает, кого именно ждут.
 
-[Полный ответ →](https://irbisa.com/ru/topic/gcd-threading/#q-71530)
+[Полный ответ →](https://irbisa.com/ru/topic/gcd-threading/what-qos-does-a-block-submitted-with-async-run-at/)
 
 ### 17. Instruments показывает 60+ потоков, потому что у каждого объекта своя serial-очередь. Почему так происходит и как это исправляют target-очереди?
 

@@ -20,7 +20,7 @@ StoreKit 2, подписки и офферы, права доступа, сер�
 
 Загрузите продукты через `Product.products(for:)`, вызовите `purchase()` у выбранного, убедитесь, что результат равен `.success(.verified(transaction))`, выдайте контент и затем вызовите `transaction.finish()`. Покупки, которые завершаются позже, приходят через `Transaction.updates`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-storekit-release/#q-74103)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-storekit-release/walk-through-a-purchase-with-storekit-2/)
 
 ### 4. Чем отличаются `CFBundleShortVersionString` и `CFBundleVersion` и что из них должно меняться при каждой загрузке?
 

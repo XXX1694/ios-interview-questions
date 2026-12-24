@@ -8,7 +8,7 @@ Isolation domains, Sendable, global actors, region isolation, sending, Swift 5 t
 
 It proves at compile time that no mutable state can be reached from two isolation domains at once: every value crossing a boundary is `Sendable` or provably handed off. The compiler version decides which checks exist; each target's language mode decides whether they are errors.
 
-[Full answer →](https://irbisa.com/topic/swift-strict-concurrency/#q-67017)
+[Full answer →](https://irbisa.com/topic/swift-strict-concurrency/what-does-swift-6-strict-concurrency-checking-verify/)
 
 ### 2. What is an isolation domain in Swift, and how can a value move from one domain to another?
 
@@ -78,7 +78,7 @@ final class RequestStats: Sendable {
 
 A global actor is one shared actor instance named by an attribute, so declarations spread across many types share one isolation domain; `@MainActor` is the built-in one. Define your own only for process-wide state touched from several types, like a database.
 
-[Full answer →](https://irbisa.com/topic/swift-strict-concurrency/#q-67009)
+[Full answer →](https://irbisa.com/topic/swift-strict-concurrency/what-is-a-global-actor/)
 
 ### 9. What does `nonisolated` mean on a stored property, a synchronous method and an `async` method, and does it move work off the actor?
 

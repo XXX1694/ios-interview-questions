@@ -20,7 +20,7 @@ Consumables (coins, credits) are bought again and again, non-consumables (a life
 
 Load the products with `Product.products(for:)`, call `purchase()` on the one the user taps, check that the result is `.success(.verified(transaction))`, deliver the content, then call `transaction.finish()`. Purchases that complete later arrive through `Transaction.updates`.
 
-[Full answer →](https://irbisa.com/topic/ios-storekit-release/#q-74103)
+[Full answer →](https://irbisa.com/topic/ios-storekit-release/walk-through-a-purchase-with-storekit-2/)
 
 ### 4. What is the difference between `CFBundleShortVersionString` and `CFBundleVersion`, and which one must change for every upload?
 

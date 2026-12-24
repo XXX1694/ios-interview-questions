@@ -8,7 +8,7 @@
 
 Keychain представляет собой зашифрованную базу небольших секретов, которую ведёт система: приложение обращается к ней только через API `SecItem`, а каждый элемент зашифрован ключами, которые защищены кодом-паролем устройства и Secure Enclave.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-security-keychain/#q-71601)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-security-keychain/what-is-the-keychain-on-ios-how-is-it-protected/)
 
 ### 2. Можно ли спрятать API-ключ в `Info.plist` или в `.xcconfig`? Где на самом деле должен жить секрет, от которого зависит приложение?
 
@@ -20,7 +20,7 @@ Keychain представляет собой зашифрованную базу
 
 Создайте `LAContext`, вызовите `canEvaluatePolicy`, чтобы проверить, что биометрия доступна и настроена, затем `evaluatePolicy` со строкой-причиной. Для Face ID ещё нужен `NSFaceIDUsageDescription` в `Info.plist`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-security-keychain/#q-71604)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-security-keychain/how-do-you-add-face-id-touch-id-to-an-app-with-localauthentication/)
 
 ### 4. Как устроены runtime-разрешения в iOS: что будет, если нет `NSCameraUsageDescription`, и что приложение может сделать после «Не разрешать»?
 
@@ -68,7 +68,7 @@ func backgroundSync() async {
 
 ATS отклоняет TLS-рукопожатие, потому что сервер не дотягивает до минимума Apple: TLS 1.2 или новее, шифр с forward secrecy (ECDHE) и сертификат с подписью SHA-256 на ключе RSA от 2048 бит или ECC от 256 бит. Браузеры мягче, поэтому подключаются.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-security-keychain/#q-71607)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-security-keychain/an-https-request-fails-with-1200-and-9802-in-the-log-yet-the-same-url-loads/)
 
 ### 9. Найдите баг: пиннинг в тесте работает, но прокси с установленным пользователем CA всё равно читает трафик приложения.
 
@@ -167,7 +167,7 @@ Secure Enclave представляет собой отдельный сопро
 
 Выпускайте пин следующего ключа заранее: каждый релиз пиннит текущий ключ и заранее сгенерированный резервный, так что сервер может переключиться на резервный, а старые сборки продолжат подключаться. Ротацию планируют по самой старой версии приложения в использовании, а не по дате истечения сертификата.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-security-keychain/#q-71614)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-security-keychain/you-pin-the-servers-public-key/)
 
 ### 19. Что такое DeviceCheck и App Attest и что каждый из них позволяет проверить вашему серверу?
 

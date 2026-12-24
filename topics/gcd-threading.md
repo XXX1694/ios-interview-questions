@@ -8,7 +8,7 @@ Queues, QoS, DispatchGroup and semaphores, the main.sync deadlock, Operation, br
 
 `Thread` is Foundation's wrapper around a POSIX thread: you create it, start it and own its lifetime. Apps rarely do that because GCD and Swift Concurrency keep a pool of reusable threads and decide how many to run, which is cheaper and harder to get wrong.
 
-[Full answer →](https://irbisa.com/topic/gcd-threading/#q-71517)
+[Full answer →](https://irbisa.com/topic/gcd-threading/what-is-thread-nsthread/)
 
 ### 2. On which thread does a `URLSession` completion handler run, and how do you update the UI from it?
 
@@ -51,7 +51,7 @@ It prints `B true`, `C true`, `D false`, `E true`, `F` and finally `A true`. `sy
 
 A block submitted with `.barrier` waits until every block submitted before it has finished, runs alone, and only then lets later blocks start. Reads go through plain `sync` and run in parallel; writes go through barriers and run exclusively.
 
-[Full answer →](https://irbisa.com/topic/gcd-threading/#q-71521)
+[Full answer →](https://irbisa.com/topic/gcd-threading/how-does-a-dispatch-barrier-turn-a-concurrent-queue-into-a-reader-writer-lock/)
 
 ### 7. Find the bug: this thread-safe cache crashes the first time `image(for:orInsert:)` is called.
 
@@ -131,7 +131,7 @@ final class UploadRetrier: @unchecked Sendable {
 
 `concurrentPerform(iterations:execute:)` runs a closure N times in parallel on about as many threads as there are cores, and returns only when every iteration has finished. A loop of `global().async` instead submits N independent blocks with no limit and nothing to wait on.
 
-[Full answer →](https://irbisa.com/topic/gcd-threading/#q-71524)
+[Full answer →](https://irbisa.com/topic/gcd-threading/what-does-dispatchqueue-concurrentperform-do/)
 
 ### 11. Which locks do you use in Swift (`NSLock`, `NSRecursiveLock`, `OSAllocatedUnfairLock`, `Mutex`), and why not a raw `os_unfair_lock`?
 
@@ -149,13 +149,13 @@ Only the `static let`: globals and static stored properties are initialised lazi
 
 `b.addDependency(a)` keeps `b` from becoming ready until `a` has finished, even across queues. A cancelled operation still finishes, so its dependents start anyway; each operation has to check whether the operations it waits for were cancelled or failed.
 
-[Full answer →](https://irbisa.com/topic/gcd-threading/#q-71527)
+[Full answer →](https://irbisa.com/topic/gcd-threading/how-do-you-chain-work-with-operation-dependencies/)
 
 ### 14. In a Swift 6 codebase built on async/await, when is GCD still the right tool?
 
 When an API asks for a queue, when work blocks a thread and cannot be made async, and for timers and event sources. Shared state and ordinary background work belong to actors and tasks; GCD stays at the edges.
 
-[Full answer →](https://irbisa.com/topic/gcd-threading/#q-71528)
+[Full answer →](https://irbisa.com/topic/gcd-threading/in-a-swift-6-codebase-built-on-async-await-when-is-gcd-still-the-right-tool/)
 
 ### 15. How do you write an asynchronous `Operation` subclass, and why does the queue get stuck if `isFinished` is not KVO-compliant?
 
@@ -167,7 +167,7 @@ Override `start()` instead of `main()`, report `isExecuting` and `isFinished` yo
 
 By default `async` captures the submitting thread's QoS, and the block runs at it on a queue without its own QoS; a queue with a QoS uses its own. Priority inversion (high-QoS work waiting on low-QoS work) is resolved automatically only when the system knows whom the waiter is waiting for.
 
-[Full answer →](https://irbisa.com/topic/gcd-threading/#q-71530)
+[Full answer →](https://irbisa.com/topic/gcd-threading/what-qos-does-a-block-submitted-with-async-run-at/)
 
 ### 17. Instruments shows 60+ threads because every object has its own serial queue. Why does that happen, and how do target queues fix it?
 

@@ -92,7 +92,7 @@ Rebase пишет новые коммиты и переносит ветку, н
 
 Хороший iOS pull request маленький, объясняет, зачем он нужен и как проверен, и показывает **скриншоты** каждого изменённого экрана в светлой и тёмной теме и при крупном Dynamic Type; ревьюер смотрит сначала на поведение, потоки и память, а потом на стиль.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-git-workflow/#q-75913)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-git-workflow/what-makes-an-ios-pull-request-easy-to-review/)
 
 ### 14. App Review может занять сутки и больше. Как с этим справляются GitFlow, GitHub flow и trunk-based development и что вы выберете для iOS-приложения?
 

@@ -8,13 +8,13 @@ Constraint-ы, intrinsic content size, UIStackView, frame-ы, safe area. Junior 
 
 Auto Layout строит вёрстку на constraint-ах: вы описываете отношения между view («на 16 pt ниже заголовка, той же ширины, что карточка»), а решатель на каждом проходе layout превращает их во frame-ы. При вёрстке на frame каждый прямоугольник вы считаете и задаёте сами.
 
-[Полный ответ →](https://irbisa.com/ru/topic/uikit-layout/#q-3101)
+[Полный ответ →](https://irbisa.com/ru/topic/uikit-layout/what-is-auto-layout/)
 
 ### 2. Какое уравнение выражает constraint в Auto Layout и что такое layout anchors?
 
 Любой constraint представляет собой линейное уравнение `item1.attribute = multiplier × item2.attribute + constant`, где вместо равенства может стоять `≤` или `≥`. Layout anchors (`topAnchor`, `widthAnchor`, …) дают типобезопасный способ записать это уравнение.
 
-[Полный ответ →](https://irbisa.com/ru/topic/uikit-layout/#q-63115)
+[Полный ответ →](https://irbisa.com/ru/topic/uikit-layout/what-is-the-auto-layout-constraint-equation/)
 
 ### 3. Сколько constraint-ов нужно view, чтобы её layout был однозначным?
 
@@ -78,7 +78,7 @@ Leading и trailing следуют направлению чтения, поэт
 
 `UIStackView` выстраивает свои subview в строку или столбец и сам создаёт constraint-ы между ними: вы задаёте `axis`, `distribution`, `alignment` и `spacing`, а constraint-ы ставите только самому стеку.
 
-[Полный ответ →](https://irbisa.com/ru/topic/uikit-layout/#q-3103)
+[Полный ответ →](https://irbisa.com/ru/topic/uikit-layout/what-is-uistackview-and-what-are-its-advantages-and-drawbacks/)
 
 ### 9. В горизонтальном `UIStackView` все элементы получились одной ширины, а иконка растянута на всю высоту строки. Какие два свойства заданы неверно?
 
@@ -90,13 +90,13 @@ Leading и trailing следуют направлению чтения, поэт
 
 Intrinsic content size означает размер, который view хочет иметь по своему контенту: текст лейбла, заголовок кнопки с отступами. Content hugging сопротивляется росту сверх него, compression resistance сопротивляется сжатию меньше него, и первой уступает view с более низким приоритетом.
 
-[Полный ответ →](https://irbisa.com/ru/topic/uikit-layout/#q-3102)
+[Полный ответ →](https://irbisa.com/ru/topic/uikit-layout/what-is-intrinsic-content-size/)
 
 ### 11. Что делают `@IBDesignable` и `@IBInspectable` и чем команды заменяют live rendering сегодня?
 
 `@IBInspectable` выводит свойство кастомной view в Attributes inspector в Interface Builder, а `@IBDesignable` заставляет Interface Builder собрать view и отрисовать её на канвасе. Сегодня UIKit-view обычно смотрят через макрос `#Preview` (Xcode 15+).
 
-[Полный ответ →](https://irbisa.com/ru/topic/uikit-layout/#q-63119)
+[Полный ответ →](https://irbisa.com/ru/topic/uikit-layout/what-do-ibdesignable-and-ibinspectable-do/)
 
 ### 12. Что такое приоритеты constraint-ов и почему для constraint-а, который «обязан» выполняться, ставят 999, а не 1000?
 
@@ -139,7 +139,7 @@ final class BadgeView: UIView {
 
 `setNeedsLayout()` помечает view как требующую layout в следующем цикле обновления, `layoutIfNeeded()` выполняет отложенный layout прямо сейчас, а `layoutSubviews()` является методом, который UIKit вызывает во время этого layout: первые два вызываете вы, третий вы переопределяете.
 
-[Полный ответ →](https://irbisa.com/ru/topic/uikit-layout/#q-3106)
+[Полный ответ →](https://irbisa.com/ru/topic/uikit-layout/what-is-the-difference-between-setneedslayout-layoutifneeded-and-layoutsubviews/)
 
 ### 16. Layout должен меняться при переключении состояния. Вы меняете `constant`, переключаете активные constraint-ы или меняете приоритет?
 
@@ -197,7 +197,7 @@ Scroll view вычисляет размер контента по его constra
 
 Size classes дают грубые трейты, `.compact` или `.regular`, для ширины и высоты, которые реально достались вашей view. Ориентируйтесь на `traitCollection.horizontalSizeClass`, а не на устройство: приложение на iPad в Split View или в узком окне получает compact-ширину.
 
-[Полный ответ →](https://irbisa.com/ru/topic/uikit-layout/#q-63113)
+[Полный ответ →](https://irbisa.com/ru/topic/uikit-layout/what-are-size-classes/)
 
 ### 23. Как в UIKit-вёрстке обрабатывать поворот устройства?
 

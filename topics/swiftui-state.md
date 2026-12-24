@@ -8,7 +8,7 @@
 
 `@State` is storage a view owns: SwiftUI keeps the value outside the view struct and re-renders the view when it changes. `@Binding` is a read-write reference to state owned by someone else; the child can change the value but does not store it.
 
-[Full answer →](https://irbisa.com/topic/swiftui-state/#q-2901)
+[Full answer →](https://irbisa.com/topic/swiftui-state/what-is-the-difference-between-state-and-binding-in-swiftui/)
 
 ### 2. In this view, what do `count`, `$count` and `_count` each refer to?
 
@@ -38,7 +38,7 @@ struct CounterView: View {
 
 `@ObservedObject` receives an object explicitly through the initializer, while `@EnvironmentObject` and `@Environment` read something injected higher up the tree, so the views in between do not have to pass it along (prop drilling).
 
-[Full answer →](https://irbisa.com/topic/swiftui-state/#q-2903)
+[Full answer →](https://irbisa.com/topic/swiftui-state/what-is-the-difference-between-environment-environmentobject-and-observedobject/)
 
 ### 4. Which `@Environment` values do you use in everyday code? For example, how does a child view dismiss its own screen?
 
@@ -50,7 +50,7 @@ It reads `@Environment(\.dismiss)` and calls it. The environment knows whether t
 
 `@FocusState` (together with `.onSubmit`) is missing. `@FocusState` mirrors keyboard focus: bind fields to it with `.focused(...)`, assign a field to move focus there and `nil` to hide the keyboard.
 
-[Full answer →](https://irbisa.com/topic/swiftui-state/#q-62907)
+[Full answer →](https://irbisa.com/topic/swiftui-state/the-done-button-on-your-forms-keyboard-does-nothing-and-next-never-jumps/)
 
 ### 6. The parent changes `start` from 0 to 5, yet `Counter` keeps showing 0. Why, and how do you fix it?
 
@@ -79,13 +79,13 @@ struct Counter: View {
 
 `@StateObject` means the view owns the object: SwiftUI creates it once and keeps it alive for the view's lifetime. `@ObservedObject` only watches an object someone else owns, so an object created inline with it is recreated whenever the parent re-renders.
 
-[Full answer →](https://irbisa.com/topic/swiftui-state/#q-2902)
+[Full answer →](https://irbisa.com/topic/swiftui-state/when-do-you-use-stateobject-vs-observedobject/)
 
 ### 8. What does `@Published` do, and how does an `ObservableObject` announce changes?
 
 `@Published` wraps a property and emits on the object's `objectWillChange` publisher just before the value changes; views observing the object (`@StateObject`, `@ObservedObject`, `@EnvironmentObject`) then re-run `body`.
 
-[Full answer →](https://irbisa.com/topic/swiftui-state/#q-62921)
+[Full answer →](https://irbisa.com/topic/swiftui-state/what-does-published-do/)
 
 ### 9. Find the bug: tapping a product adds it to the cart, but the cart counter in the toolbar does not change.
 
@@ -113,13 +113,13 @@ struct ShopScreen: View {
 
 `@Observable` makes every stored property of a class observable without `@Published`, and SwiftUI tracks which properties each view actually read, so a view re-renders only when those properties change instead of on any change to the object.
 
-[Full answer →](https://irbisa.com/topic/swiftui-state/#q-2904)
+[Full answer →](https://irbisa.com/topic/swiftui-state/what-does-the-observable-macro-change-compared-with-observableobject/)
 
 ### 11. What is `@Bindable`, and when do you need it with an `@Observable` model?
 
 `@Bindable` turns an `@Observable` object into a source of bindings: `$profile.name` becomes a `Binding<String>` for a `TextField`. You need it only in a view that did not create the model but has to hand two-way bindings to controls.
 
-[Full answer →](https://irbisa.com/topic/swiftui-state/#q-62918)
+[Full answer →](https://irbisa.com/topic/swiftui-state/what-is-bindable-and-when-do-you-need-it-with-an-observable-model/)
 
 ### 12. You tap the button and the text never changes. Why, and what is the fix?
 
@@ -148,7 +148,7 @@ struct Editor: View {
 
 The view that creates the state owns it: `@State` for a value or an `@Observable` model. Everyone else gets a plain `let` to read, `@Binding` (or `@Bindable` for a model) to write, or the environment for a whole subtree.
 
-[Full answer →](https://irbisa.com/topic/swiftui-state/#q-62919)
+[Full answer →](https://irbisa.com/topic/swiftui-state/how-do-you-choose-the-right-property-wrapper-for-a-piece-of-state-in-swiftui/)
 
 ### 14. How do you hand a child view a `Binding` when the value is not stored in `@State`?
 
@@ -166,7 +166,7 @@ The detail screen got a copy. `Order` is a struct, so passing it as `let order` 
 
 SwiftUI re-runs `body` when something the view read has changed: its state, a binding, an environment value, an observed property, or the inputs its parent passed. It resets `@State` when the view's identity changes, because state belongs to identity.
 
-[Full answer →](https://irbisa.com/topic/swiftui-state/#q-2905)
+[Full answer →](https://irbisa.com/topic/swiftui-state/when-does-swiftui-re-run-a-views-body/)
 
 ### 17. A row's expanded/collapsed toggle keeps resetting after the user scrolls it off screen and back. What is actually happening?
 
@@ -178,13 +178,13 @@ The flag lives in the row's `@State`, and a `List` or `LazyVStack` is free to de
 
 Never in `body`, which SwiftUI may run at any time and any number of times. Side effects go in action closures and event modifiers (`.task`, `.onChange`, `.onAppear`), and a `.task` is cancelled automatically when its view disappears.
 
-[Full answer →](https://irbisa.com/topic/swiftui-state/#q-2906)
+[Full answer →](https://irbisa.com/topic/swiftui-state/where-do-side-effects-and-async-work-belong-in-a-swiftui-view/)
 
 ### 19. What do `@AppStorage` and `@SceneStorage` do, and where do they stop being the right tool?
 
 `@AppStorage` is a property backed by `UserDefaults` that re-renders the view when the key changes; `@SceneStorage` is per-window UI state that the system saves and restores when the app is relaunched.
 
-[Full answer →](https://irbisa.com/topic/swiftui-state/#q-62904)
+[Full answer →](https://irbisa.com/topic/swiftui-state/what-do-appstorage-and-scenestorage-do/)
 
 ### 20. How does `@Observable` know which views to invalidate, and what kinds of change does that tracking silently miss?
 
@@ -196,7 +196,7 @@ The macro turns each stored property into a computed one that reports reads and 
 
 Every write a view can observe has to happen on the main actor. SwiftUI views, `@State` and the rendering that reads your model are `@MainActor`, so a write from another thread is a data race, not merely a slow update.
 
-[Full answer →](https://irbisa.com/topic/swiftui-state/#q-62914)
+[Full answer →](https://irbisa.com/topic/swiftui-state/your-model-writes-its-properties-from-a-background-network-callback/)
 
 ### 22. Find the bug: the chat server logs a new connection every time the parent screen redraws, though the user has only one chat open.
 
@@ -230,10 +230,10 @@ struct SupportChatScreen: View {
 
 First prove which views re-render and why, then fix the cause. The tools are `Self._printChanges()` inside the suspect `body` and the SwiftUI instrument in Instruments, run on a release build on a real device.
 
-[Full answer →](https://irbisa.com/topic/swiftui-state/#q-62906)
+[Full answer →](https://irbisa.com/topic/swiftui-state/a-swiftui-screen-stutters-and-you-suspect-too-many-body-evaluations/)
 
 ### 24. How would you organise state ownership and data flow in a large SwiftUI app?
 
 Give every piece of state exactly one owner at the narrowest scope that needs it. Data flows down as values or observable models, and changes flow back up as calls to the owner's methods, never as writes to a copy.
 
-[Full answer →](https://irbisa.com/topic/swiftui-state/#q-62920)
+[Full answer →](https://irbisa.com/topic/swiftui-state/how-would-you-organise-state-ownership-and-data-flow-in-a-large-swiftui-app/)

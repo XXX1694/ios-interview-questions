@@ -8,13 +8,13 @@
 
 Помимо копирования и разделения, у структуры нет наследования, `deinit` и идентичности, а у класса нет поэлементного (memberwise) инициализатора, `mutating` и автоматического `Sendable`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/#q-2501)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/what-is-the-difference-between-a-struct-and-a-class-in-swift/)
 
 ### 2. Назовите основные принципы ООП и покажите, как каждый из них выражается в Swift.
 
 Инкапсуляция, наследование, полиморфизм и абстракция; Swift поддерживает все четыре, но там, где классические ООП-языки опираются на иерархии классов, Swift опирается на протоколы и значимые типы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/#q-62517)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/what-are-the-main-principles-of-oop/)
 
 ### 3. Чем перегрузка (overloading) отличается от переопределения (overriding), и что может переопределить подкласс?
 
@@ -26,19 +26,19 @@
 
 Протокол представляет собой контракт из методов, свойств, инициализаторов и ассоциированных типов, который могут принять классы, структуры и enum, в том числе чужие типы; в отличие от абстрактного класса он не хранит состояние.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/#q-2502)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/what-is-a-protocol-in-swift/)
 
 ### 5. Чем raw values отличаются от associated values в enum Swift?
 
 Raw value задаёт для каждого case одну фиксированную константу одного и того же типа, известную на этапе компиляции; associated value представляет собой данные, которые прикрепляются к case при создании значения, и у разных case они могут быть разных типов.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/#q-2503)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/what-is-the-difference-between-raw-values-and-associated-values-in-a-swift-enum/)
 
 ### 6. Что можно добавить к типу через extension в Swift, а что нельзя?
 
 Extension добавляет вычисляемые свойства, методы, инициализаторы, сабскрипты, вложенные типы и соответствие протоколам к любому типу, даже чужому; добавить хранимые свойства или переопределить существующие члены он не может.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/#q-2504)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/what-can-an-extension-add-to-a-type-in-swift/)
 
 ### 7. Что делает `typealias` и создаёт ли он новый тип?
 
@@ -50,25 +50,25 @@ Extension добавляет вычисляемые свойства, метод
 
 В Swift шесть уровней: `open`, `public`, `package`, `internal` (по умолчанию), `fileprivate` и `private`; `public` и `open` видны из других модулей, но только `open` позволяет этим модулям наследоваться от класса и переопределять его члены.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/#q-2506)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/what-access-levels-does-swift-have/)
 
 ### 9. Что такое `lazy`-свойство, чем оно отличается от вычисляемого и наблюдаемого свойства и может ли оно вычислиться больше одного раза?
 
 `lazy var` выполняет свой инициализатор при первом чтении и запоминает результат, а `willSet`/`didSet` выполняют код вокруг каждого присваивания; `lazy` вычисляется один раз, если только два потока не прочитают его впервые одновременно.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/#q-2507)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/what-is-a-lazy-property-how-does-it-differ-from-a-computed-and-an-observed/)
 
 ### 10. Что делает `mutating` и почему методам структуры он нужен, а методам класса нет?
 
 `mutating` помечает метод структуры или enum, который меняет `self`: `self` передаётся как `inout`, и изменение записывается обратно в переменную вызывающего кода. Метод класса меняет объект через ссылку, а сама ссылка при этом не меняется.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/#q-62506)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/what-does-mutating-do/)
 
 ### 11. Что требуют `Equatable` и `Hashable` и что произойдёт, если у двух разных значений одинаковый хэш?
 
 `Equatable` требует `==`, а `Hashable` добавляет `hash(into:)` с одним правилом: равные значения должны давать равные хэши. Одинаковый хэш у двух разных значений означает обычную коллизию: `Set` и `Dictionary` различают их через `==`, просто немного медленнее.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/#q-62502)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/what-do-equatable-and-hashable-require/)
 
 ### 12. Это объявление делегата не компилируется. Какая ошибка и как её исправить?
 
@@ -100,7 +100,7 @@ final class Downloader {
 
 Оба объявляют члены типа, а не экземпляра, но `class`-член подкласс может переопределить, а `static` нет: в классе `static` означает `class final`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/#q-62505)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/what-is-the-difference-between-static-and-class-members/)
 
 ### 15. Чем отличаются `self` и `Self` в Swift?
 
@@ -112,13 +112,13 @@ final class Downloader {
 
 Designated-инициализатор присваивает значения всем хранимым свойствам своего класса и затем вызывает designated-инициализатор суперкласса; convenience-инициализатор обязан вызвать другой инициализатор того же класса. Так `self` не читается до полной инициализации цепочки.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/#q-62501)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/how-does-class-initialization-work-in-swift/)
 
 ### 17. Что такое протокол-ориентированное программирование и чем оно отличается от наследования классов?
 
 Протокол-ориентированное программирование (POP) собирает поведение из маленьких протоколов с реализациями по умолчанию в extension, а не из дерева базовых классов. Тип берёт ровно те возможности, которые ему нужны, и участвовать могут структуры и enum, а не только классы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/#q-2505)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/what-is-protocol-oriented-programming/)
 
 ### 18. Что выведет этот код и почему два вызова ведут себя по-разному?
 
@@ -207,7 +207,7 @@ func loadCachedOrder(from data: Data) throws -> Order {
 
 Swift использует самую дешёвую диспетчеризацию, которую допускает объявление: прямые вызовы для значимых типов и `final`-членов, vtable для переопределяемых методов классов, witness table для требований протоколов и сообщения Objective-C только для `@objc dynamic`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/#q-62514)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-oop-protocols/how-does-method-dispatch-work-in-swift-static-vtable-witness-table-and-message/)
 
 ### 25. Найдите баг: pull-to-refresh вызывает `refreshAll`, но экран ленты так и не перезагружается.
 

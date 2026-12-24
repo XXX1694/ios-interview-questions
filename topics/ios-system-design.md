@@ -20,7 +20,7 @@ Default to REST with JSON: `URLSession`, `Codable`, HTTP caching and every debug
 
 An offset counts rows from the top, so every post added or deleted above the user's position shifts the window: an insert repeats the last item of the previous page, a delete skips one. A cursor names the last item the client has and asks for what comes after it, which nothing above can move.
 
-[Full answer →](https://irbisa.com/topic/ios-system-design/#q-73903)
+[Full answer →](https://irbisa.com/topic/ios-system-design/why-does-offset-pagination-show-duplicates-and-gaps-in-a-feed-that-changes/)
 
 ### 4. Every screen must be "fresh", so the app sends forty requests on cold start. Which data do you cache, for how long, and where is stale data acceptable?
 
@@ -64,7 +64,7 @@ Two relative `toggleLike` requests race, and the rollback flips the current stat
 
 With an idempotency key that names the payment, not the request: the app creates it once per order, saves it before sending and reuses it on every retry, and the server stores the first result under that key and returns it for any repeat instead of charging again.
 
-[Full answer →](https://irbisa.com/topic/ios-system-design/#q-73907)
+[Full answer →](https://irbisa.com/topic/ios-system-design/a-payment-request-times-out-and-the-user-taps-pay-again/)
 
 ### 8. A flash sale should end at midnight, yet some users can still open it the next morning. Which clock does the app trust, and who enforces the end?
 
@@ -76,7 +76,7 @@ No clock on the device: the user can change the date in Settings, and "midnight"
 
 The feed is a local cache the UI observes: a repository pages from the API by cursor into a store, the list renders from the store, media loads ahead of the scroll at the size of the cell, and the position is saved as an anchor post id so a relaunch can open where the user left off.
 
-[Full answer →](https://irbisa.com/topic/ios-system-design/#q-73909)
+[Full answer →](https://irbisa.com/topic/ios-system-design/design-the-feed-of-an-instagram-like-app/)
 
 ### 10. Design a stories viewer like Instagram's: what do you preload, how many video players do you keep alive, and what is the memory budget?
 
@@ -94,7 +94,7 @@ Save the draft and processed photos locally first, upload each photo as a file t
 
 The local database is the chat: the UI renders from it, an outgoing message is written there first with a client id, and a sync layer uses a socket while the app is open and catches up by sequence number after every gap. In the background APNs and a notification service extension take over.
 
-[Full answer →](https://irbisa.com/topic/ios-system-design/#q-73912)
+[Full answer →](https://irbisa.com/topic/ios-system-design/design-a-messenger-client-like-telegram/)
 
 ### 13. Design live courier tracking: how does the courier's location reach the customer's screen, and what changes once the app is in the background or the phone is locked?
 

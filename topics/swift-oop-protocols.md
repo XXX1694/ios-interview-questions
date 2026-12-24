@@ -8,13 +8,13 @@ Classes, structs, enums, protocols, extensions, protocol-oriented programming. J
 
 Beyond copy vs share, a struct has no inheritance, `deinit` or identity, and a class has no memberwise initializer, `mutating` or automatic `Sendable`.
 
-[Full answer →](https://irbisa.com/topic/swift-oop-protocols/#q-2501)
+[Full answer →](https://irbisa.com/topic/swift-oop-protocols/what-is-the-difference-between-a-struct-and-a-class-in-swift/)
 
 ### 2. What are the main principles of OOP, and how does Swift express each one?
 
 Encapsulation, inheritance, polymorphism and abstraction; Swift supports all four, but leans on protocols and value types where classic OOP languages lean on class hierarchies.
 
-[Full answer →](https://irbisa.com/topic/swift-oop-protocols/#q-62517)
+[Full answer →](https://irbisa.com/topic/swift-oop-protocols/what-are-the-main-principles-of-oop/)
 
 ### 3. What is the difference between overloading and overriding, and what can a subclass override?
 
@@ -26,19 +26,19 @@ Overloading is several functions with the same name and different signatures, ch
 
 A protocol is a contract of methods, properties, initializers and associated types that classes, structs and enums can all adopt, even types you do not own; unlike an abstract class it holds no stored state.
 
-[Full answer →](https://irbisa.com/topic/swift-oop-protocols/#q-2502)
+[Full answer →](https://irbisa.com/topic/swift-oop-protocols/what-is-a-protocol-in-swift/)
 
 ### 5. What is the difference between raw values and associated values in a Swift enum?
 
 A raw value is one fixed constant of the same type for every case, known at compile time; an associated value is a payload attached to a case when you create it, and each case can carry different types.
 
-[Full answer →](https://irbisa.com/topic/swift-oop-protocols/#q-2503)
+[Full answer →](https://irbisa.com/topic/swift-oop-protocols/what-is-the-difference-between-raw-values-and-associated-values-in-a-swift-enum/)
 
 ### 6. What can an extension add to a type in Swift, and what can it not?
 
 An extension adds computed properties, methods, initializers, subscripts, nested types and protocol conformances to any type, even one you do not own; it cannot add stored properties or override existing members.
 
-[Full answer →](https://irbisa.com/topic/swift-oop-protocols/#q-2504)
+[Full answer →](https://irbisa.com/topic/swift-oop-protocols/what-can-an-extension-add-to-a-type-in-swift/)
 
 ### 7. What does `typealias` do, and does it create a new type?
 
@@ -50,25 +50,25 @@ An extension adds computed properties, methods, initializers, subscripts, nested
 
 Swift has six levels: `open`, `public`, `package`, `internal` (the default), `fileprivate` and `private`; `public` and `open` are both visible to other modules, but only `open` lets those modules subclass a class or override a member.
 
-[Full answer →](https://irbisa.com/topic/swift-oop-protocols/#q-2506)
+[Full answer →](https://irbisa.com/topic/swift-oop-protocols/what-access-levels-does-swift-have/)
 
 ### 9. What is a `lazy` property, how does it differ from a computed and an observed property, and can it be computed more than once?
 
 A `lazy var` runs its initializer on first read and caches the result, while `willSet`/`didSet` run code around every assignment; `lazy` computes once, unless two threads hit the first read at the same time.
 
-[Full answer →](https://irbisa.com/topic/swift-oop-protocols/#q-2507)
+[Full answer →](https://irbisa.com/topic/swift-oop-protocols/what-is-a-lazy-property-how-does-it-differ-from-a-computed-and-an-observed/)
 
 ### 10. What does `mutating` do, and why do struct methods need it while class methods do not?
 
 `mutating` marks a struct or enum method that changes `self`: `self` is passed `inout`, so the change is written back into the caller's variable. A class method changes an object through a reference, and the reference itself never changes.
 
-[Full answer →](https://irbisa.com/topic/swift-oop-protocols/#q-62506)
+[Full answer →](https://irbisa.com/topic/swift-oop-protocols/what-does-mutating-do/)
 
 ### 11. What do `Equatable` and `Hashable` require, and what happens when two different values have the same hash?
 
 `Equatable` requires `==`, and `Hashable` adds `hash(into:)` with one rule: equal values must produce equal hashes. Two different values sharing a hash is a normal collision; `Set` and `Dictionary` fall back to `==` to tell them apart, just a little slower.
 
-[Full answer →](https://irbisa.com/topic/swift-oop-protocols/#q-62502)
+[Full answer →](https://irbisa.com/topic/swift-oop-protocols/what-do-equatable-and-hashable-require/)
 
 ### 12. This delegate declaration does not compile. What is the error, and how do you fix it?
 
@@ -100,7 +100,7 @@ final class Downloader {
 
 Both declare members on the type rather than on an instance, but a `class` member can be overridden by a subclass and a `static` one cannot: in a class, `static` means `class final`.
 
-[Full answer →](https://irbisa.com/topic/swift-oop-protocols/#q-62505)
+[Full answer →](https://irbisa.com/topic/swift-oop-protocols/what-is-the-difference-between-static-and-class-members/)
 
 ### 15. What is the difference between `self` and `Self` in Swift?
 
@@ -112,13 +112,13 @@ Both declare members on the type rather than on an instance, but a `class` membe
 
 A designated initializer gives every stored property of its class a value and then calls a designated initializer of the superclass; a convenience initializer must call another initializer of the same class. Together they guarantee nothing reads `self` before the whole chain is initialized.
 
-[Full answer →](https://irbisa.com/topic/swift-oop-protocols/#q-62501)
+[Full answer →](https://irbisa.com/topic/swift-oop-protocols/how-does-class-initialization-work-in-swift/)
 
 ### 17. What is protocol-oriented programming, and how is it different from class inheritance?
 
 Protocol-oriented programming builds behaviour from small protocols with default implementations in extensions instead of a tree of base classes. A type picks exactly the capabilities it needs, and structs and enums can take part, not only classes.
 
-[Full answer →](https://irbisa.com/topic/swift-oop-protocols/#q-2505)
+[Full answer →](https://irbisa.com/topic/swift-oop-protocols/what-is-protocol-oriented-programming/)
 
 ### 18. What does this code print, and why do the two calls behave differently?
 
@@ -207,7 +207,7 @@ Every subclass inherits the conformance, so every subclass must also have that i
 
 Swift uses the cheapest dispatch a declaration allows: direct calls for value types and `final` members, a vtable for overridable class methods, a witness table for protocol requirements, and Objective-C messaging only for `@objc dynamic`.
 
-[Full answer →](https://irbisa.com/topic/swift-oop-protocols/#q-62514)
+[Full answer →](https://irbisa.com/topic/swift-oop-protocols/how-does-method-dispatch-work-in-swift-static-vtable-witness-table-and-message/)
 
 ### 25. Find the bug: pull-to-refresh calls `refreshAll`, but the feed screen never reloads.
 

@@ -67,7 +67,7 @@ print(card.center)      // and now?
 
 `CADisplayLink` представляет собой таймер, синхронизированный с дисплеем: он вызывает вас раз в кадр, чтобы вы сами посчитали значение для этого кадра. Используйте его, только когда Core Animation не может интерполировать нужное за вас (физика, живая осциллограмма, свой рендерер).
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-animations/#q-67212)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-animations/what-is-cadisplaylink-when-do-you-need-it-instead-of-core-animation/)
 
 ### 7. Что даёт `UIViewPropertyAnimator` по сравнению с `UIView.animate`, и как управлять им из pan-жеста?
 
@@ -183,4 +183,4 @@ Model layer хранит значения, которые вы установи�
 
 Профилируйте release-сборку на устройстве шаблоном Animation Hitches в Instruments: он относит каждый hitch либо к фазе commit в вашем процессе, либо к фазе render в render server. Опоздание на commit означает работу на главном потоке, а опоздание на render означает, что дерево слоёв дорого рисовать.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-animations/#q-67215)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-animations/an-animation-hitches-on-a-real-iphone/)

@@ -24,7 +24,7 @@ A horizontal `ScrollView` proposes a `nil` width to its content, which means "te
 
 `GeometryReader` hands its closure the size it was proposed, but it takes all of that space for itself and pins its content to the top-leading corner, so as a normal child it pushes its siblings away. Use it inside a `background` or `overlay`, or use a newer API.
 
-[Full answer →](https://irbisa.com/topic/swiftui-layout-rendering/#q-69203)
+[Full answer →](https://irbisa.com/topic/swiftui-layout-rendering/when-would-you-use-geometryreader/)
 
 ### 3. What is a `PreferenceKey`, and how does a child pass a value up to its ancestors?
 
@@ -42,7 +42,7 @@ A `PreferenceKey` is a typed channel for sending values from descendants up the 
 
 `UIViewRepresentable` wraps a UIKit view for SwiftUI, and `UIHostingController` wraps a SwiftUI view as a view controller. Size crosses the border through `intrinsicContentSize` by default, through `sizeThatFits(_:uiView:context:)` into SwiftUI and through `sizingOptions` into Auto Layout.
 
-[Full answer →](https://irbisa.com/topic/swiftui-layout-rendering/#q-69222)
+[Full answer →](https://irbisa.com/topic/swiftui-layout-rendering/how-do-you-wrap-a-uikit-view-with-uiviewrepresentable-host-swiftui-in-uikit/)
 
 ### 6. How do alignment guides work, and how do you line up views from different rows with a custom alignment?
 
@@ -54,7 +54,7 @@ A stack asks each child for one value, its alignment guide, and shifts the child
 
 Identity is how SwiftUI tells "the same view, updated" from "a different view": structural identity comes from a view's type and position in `body`, explicit identity from `.id(_:)` and `ForEach` ids. When it changes, the old view is destroyed and a new one starts with fresh state.
 
-[Full answer →](https://irbisa.com/topic/swiftui-layout-rendering/#q-69207)
+[Full answer →](https://irbisa.com/topic/swiftui-layout-rendering/what-is-view-identity-in-swiftui-structural-versus-explicit/)
 
 ### 8. The user picks another item in the sidebar, but this editor still shows the previous item's title: why, and how do you fix it?
 
@@ -82,7 +82,7 @@ SwiftUI stores `@State` against the view's identity and uses the initial value o
 
 Two elements give `ForEach` the same id, so SwiftUI cannot match old rows to new ones: state, focus and animations attach to the wrong row, and one duplicate may not render at all. The fix belongs in the data; ids must be unique and stable.
 
-[Full answer →](https://irbisa.com/topic/swiftui-layout-rendering/#q-69209)
+[Full answer →](https://irbisa.com/topic/swiftui-layout-rendering/swiftui-warns-that-an-id-occurs-multiple-times-in-a-foreach-and-rows-start/)
 
 ### 10. Every time `isHighlighted` flips, the counter in this row resets to zero: what is wrong with this conditional-modifier helper?
 
@@ -214,4 +214,4 @@ Expensive layout means the same subtree is measured many times per frame: nested
 
 The AttributeGraph is SwiftUI's private dependency graph: state, environment values, view inputs, `body` results and layout are nodes, and edges record who read what. A change marks its dependents dirty, and the next update recomputes only those.
 
-[Full answer →](https://irbisa.com/topic/swiftui-layout-rendering/#q-69217)
+[Full answer →](https://irbisa.com/topic/swiftui-layout-rendering/what-is-the-attributegraph/)

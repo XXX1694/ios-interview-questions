@@ -8,13 +8,13 @@ Cold launch, scene phases, background modes, BGTaskScheduler, APNs, silent push,
 
 An app is not running, inactive (on screen but not receiving events), active (on screen and receiving events), in the background (off screen, still running code) or suspended (in memory, running nothing). Launches, interruptions, leaving the app and memory pressure move it between them.
 
-[Full answer →](https://irbisa.com/topic/ios-lifecycle-background/#q-67125)
+[Full answer →](https://irbisa.com/topic/ios-lifecycle-background/what-states-can-an-ios-app-be-in-not-running-inactive-active-background/)
 
 ### 2. What is the difference between `AppDelegate` and `SceneDelegate`, and why did iOS 13 move the UI lifecycle into scenes?
 
 `AppDelegate` handles the process: launch, push tokens, background `URLSession` events, choosing a scene configuration. Each `SceneDelegate` owns one window and its foreground and background lifecycle. iOS 13 split them so that one app can show several windows, each in its own state.
 
-[Full answer →](https://irbisa.com/topic/ios-lifecycle-background/#q-67126)
+[Full answer →](https://irbisa.com/topic/ios-lifecycle-background/what-is-the-difference-between-appdelegate-and-scenedelegate/)
 
 ### 3. How do you observe the app lifecycle in SwiftUI with `scenePhase`, and when do you still need `@UIApplicationDelegateAdaptor`?
 
@@ -70,7 +70,7 @@ The system creates the process, `dyld` loads and links every dynamic library, th
 
 After the user leaves, an app gets a few seconds in the background and is then suspended. Anything longer needs a sanctioned mechanism: a background task, a `BGTaskScheduler` task, a background `URLSession`, a push, or a background mode used for its stated purpose.
 
-[Full answer →](https://irbisa.com/topic/ios-lifecycle-background/#q-67104)
+[Full answer →](https://irbisa.com/topic/ios-lifecycle-background/how-does-ios-limit-background-work/)
 
 ### 10. This code keeps an upload alive after the user leaves the app. What is wrong with it?
 
@@ -116,7 +116,7 @@ The view counts ticks instead of measuring time. In the background the app is su
 
 Register a handler for the identifier before `didFinishLaunching` returns, list the identifier in `Info.plist`, then `submit` a `BGAppRefreshTaskRequest` or `BGProcessingTaskRequest`. The system decides when to run it, and a few silent setup mistakes mean it never does.
 
-[Full answer →](https://irbisa.com/topic/ios-lifecycle-background/#q-67105)
+[Full answer →](https://irbisa.com/topic/ios-lifecycle-background/how-do-you-schedule-work-with-bgtaskscheduler/)
 
 ### 13. How do you test a `BGTaskScheduler` task without waiting for the system to run it?
 
@@ -128,13 +128,13 @@ On a device, background the app after it has submitted the request, pause in Xco
 
 The app asks APNs for a device token and sends it to your server; the server posts a JSON payload for that token to APNs over HTTP/2, authenticated with a `.p8` key or a certificate, and APNs delivers it so iOS can show it or wake the app.
 
-[Full answer →](https://irbisa.com/topic/ios-lifecycle-background/#q-67107)
+[Full answer →](https://irbisa.com/topic/ios-lifecycle-background/how-do-push-notifications-work-end-to-end/)
 
 ### 15. What does a silent push need to wake your app, and why might it still not arrive?
 
 The payload needs `"content-available": 1` and nothing visible, the request needs `apns-push-type: background` and `apns-priority: 5`, and the app needs the `remote-notification` background mode. Even then the system treats it as a hint and may delay or drop it.
 
-[Full answer →](https://irbisa.com/topic/ios-lifecycle-background/#q-67108)
+[Full answer →](https://irbisa.com/topic/ios-lifecycle-background/what-does-a-silent-push-need-to-wake-your-app/)
 
 ### 16. Find the bug in this silent push handler: the push arrives, yet the inbox is still stale when the user opens the app.
 
@@ -173,7 +173,7 @@ Adding `.provisional` to `requestAuthorization` grants permission without any pr
 
 A custom scheme like `myapp://` is unverified (any app can claim it and it fails when the app is not installed), while a universal link is an ordinary `https` URL that opens the app only after iOS verifies the domain, and opens the website otherwise.
 
-[Full answer →](https://irbisa.com/topic/ios-lifecycle-background/#q-67112)
+[Full answer →](https://irbisa.com/topic/ios-lifecycle-background/what-is-the-difference-between-universal-links-and-custom-url-schemes/)
 
 ### 20. Universal links open the right screen while the app is running, but after a cold start they land on the home screen. What is missing here?
 

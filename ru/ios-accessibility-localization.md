@@ -8,7 +8,7 @@ VoiceOver, traits, Dynamic Type, Reduce Motion, String Catalog, плюрализ
 
 Это значит, что приложением может пользоваться человек, который не видит экран, нуждается в крупном тексте, не различает цвета, плохо переносит анимацию или не может точно попадать пальцем. На практике это означает VoiceOver, Dynamic Type, контраст, Reduce Motion и альтернативный ввод.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-accessibility-localization/#q-67517)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-accessibility-localization/what-does-making-an-ios-app-accessible-involve/)
 
 ### 2. Что такое accessibility label, value, traits и hint у элемента и в каком порядке VoiceOver их читает?
 
@@ -44,7 +44,7 @@ struct UserRow: View {
 
 Dynamic Type представляет собой системную настройку размера текста; текст, заданный текстовым стилем вроде `.body` или `.headline`, масштабируется вместе с ней автоматически: через семь обычных размеров и пять увеличенных размеров для доступности.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-accessibility-localization/#q-67519)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-accessibility-localization/what-is-dynamic-type/)
 
 ### 5. Как локализовать iOS-приложение и что нельзя хардкодить?
 
@@ -80,7 +80,7 @@ Dynamic Type представляет собой системную настро
 
 Повесьте `.accessibilityFocused(_:)` на вью с ошибкой, привяжите его к свойству `@AccessibilityFocusState` и выставьте это свойство, когда ошибка уже на экране; VoiceOver переведёт курсор туда и прочитает её.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-accessibility-localization/#q-67521)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-accessibility-localization/a-form-fails-validation/)
 
 ### 11. QA сообщает, что эта строка игнорирует размер текста пользователя, а когда начинает масштабироваться, обрезается на самых крупных размерах. Что вы измените?
 
@@ -141,7 +141,7 @@ final class ContactHeaderViewController: UIViewController {
 
 Автоматические аудиты ловят механические проблемы одного экрана (отсутствующие labels, маленькие зоны нажатия, низкий контраст, обрезанный текст), а понять, есть ли в labels смысл и можно ли довести задачу до конца, может только человек с VoiceOver.
 
-[Полный ответ →](https://irbisa.com/ru/topic/ios-accessibility-localization/#q-67508)
+[Полный ответ →](https://irbisa.com/ru/topic/ios-accessibility-localization/how-do-you-test-an-apps-accessibility/)
 
 ### 16. Что такое String Catalog и что значат состояния New, Needs Review и Stale после сборки?
 

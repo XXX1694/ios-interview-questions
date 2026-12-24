@@ -8,7 +8,7 @@ VoiceOver, traits, Dynamic Type, Reduce Motion, String Catalogs, plurals, RTL, l
 
 It means the app still works for someone who cannot see the screen, needs large text, cannot tell colours apart, feels sick from motion or cannot touch precisely. In practice: VoiceOver, Dynamic Type, contrast, Reduce Motion and alternative input.
 
-[Full answer →](https://irbisa.com/topic/ios-accessibility-localization/#q-67517)
+[Full answer →](https://irbisa.com/topic/ios-accessibility-localization/what-does-making-an-ios-app-accessible-involve/)
 
 ### 2. What are an element's accessibility label, value, traits and hint, and in what order does VoiceOver read them?
 
@@ -44,7 +44,7 @@ Three stops, two of them noise: the placeholder's asset name as an image, the us
 
 Dynamic Type is the system-wide text size setting; text set in a text style such as `.body` or `.headline` scales with it automatically, across seven standard sizes and five larger accessibility sizes.
 
-[Full answer →](https://irbisa.com/topic/ios-accessibility-localization/#q-67519)
+[Full answer →](https://irbisa.com/topic/ios-accessibility-localization/what-is-dynamic-type/)
 
 ### 5. How do you localize an iOS app, and what must never be hardcoded?
 
@@ -80,7 +80,7 @@ It posted `.screenChanged`, which tells VoiceOver a new screen appeared and move
 
 Attach `.accessibilityFocused(_:)` to the error view, bind it to an `@AccessibilityFocusState` property, and set that property once the error is on screen; VoiceOver moves its cursor there and reads it.
 
-[Full answer →](https://irbisa.com/topic/ios-accessibility-localization/#q-67521)
+[Full answer →](https://irbisa.com/topic/ios-accessibility-localization/a-form-fails-validation/)
 
 ### 11. QA reports that this row ignores the user's text size, and that once it scales it clips at the largest sizes. What do you change?
 
@@ -141,7 +141,7 @@ Colour is the only carrier of the meaning, so the status is lost for colour-blin
 
 Automated audits catch the mechanical problems on one screen (missing labels, small hit areas, low contrast, clipped text), while only a person using VoiceOver can tell whether the labels make sense and the task can be finished.
 
-[Full answer →](https://irbisa.com/topic/ios-accessibility-localization/#q-67508)
+[Full answer →](https://irbisa.com/topic/ios-accessibility-localization/how-do-you-test-an-apps-accessibility/)
 
 ### 16. What is a String Catalog, and what do the New, Needs Review and Stale states mean after a build?
 

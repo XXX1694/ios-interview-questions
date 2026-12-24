@@ -8,19 +8,19 @@ Generics, opaque types, property wrappers, result builders, key paths. Middle ·
 
 `Codable` означает `Encodable & Decodable`: объявите соответствие, и компилятор сгенерирует код, который по именам переводит хранимые свойства в JSON (или другой формат) и обратно. Если имена расходятся, ключи переименовывают через enum `CodingKeys` или задают стратегию декодирования ключей.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/#q-2606)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/what-does-codable-do/)
 
 ### 2. Что такое generics в Swift и что может выразить `where`, чего не могут угловые скобки?
 
 Generics позволяют написать одну функцию или тип для любого типа, удовлетворяющего ограничениям, при этом компилятор проверяет каждое использование: никаких `Any` и приведений типов. `where` добавляет ограничения на associated types и связи между параметрами типа.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/#q-2601)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/what-are-generics-in-swift/)
 
 ### 3. Что такое associated type, какие ограничения он накладывает на протокол и что меняют primary associated types?
 
 Под associated type понимают тип-заполнитель внутри протокола, который каждый соответствующий тип подставляет сам, как `Element` в `Collection`. Он делает протокол обобщённым, и имя протокола само по себе уже не описывает один законченный тип.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/#q-62615)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/what-is-an-associated-type-what-limits-does-it-put-on-a-protocol/)
 
 ### 4. Какая строка этого кода не компилируется и при чём здесь conditional conformance?
 
@@ -45,7 +45,7 @@ print(Box(value: Token(raw: "a")) == Box(value: Token(raw: "a")))
 
 `some Shape` обозначает непрозрачный тип (opaque type): один конкретный тип, который компилятор знает, но скрывает от вызывающего. `any Shape` обозначает экзистенциальный тип (existential): коробка, в которой может лежать значение любого соответствующего типа.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/#q-2602)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/what-is-the-difference-between-some-and-any-in-swift/)
 
 ### 6. Эта функция не компилируется. Почему и как это исправить?
 
@@ -70,7 +70,7 @@ func makeShape(rounded: Bool) -> some Shape {
 
 `@escaping` говорит, что замыкание может быть вызвано после возврата из функции (его сохраняют или передают в асинхронную работу). Non-escaping выбрано по умолчанию, потому что замыкание, которое не переживает вызов, дешевле и безопаснее: оно не может создать цикл сильных ссылок.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/#q-62602)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/what-does-escaping-mean/)
 
 ### 8. Что делает `@autoclosure` и почему `&&`, `??` и `assert` принимают аргументы именно так?
 
@@ -82,13 +82,13 @@ func makeShape(rounded: Bool) -> some Shape {
 
 Key path представляет собой проверяемую компилятором ссылку на свойство, записываемую как `\User.name`. Её можно хранить и передавать, а потом читать или записывать это свойство у любого экземпляра.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/#q-2605)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/what-are-key-paths-in-swift/)
 
 ### 10. Как работает property wrapper и как написать свой?
 
 Property wrapper определяется как тип с атрибутом `@propertyWrapper`, который владеет хранилищем свойства: для `@Clamped var volume` компилятор хранит скрытое `_volume` и проводит каждое чтение и запись через его `wrappedValue`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/#q-2603)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/how-does-a-property-wrapper-work/)
 
 ### 11. Найдите баг: `finished` в итоге меньше числа завершённых загрузок, хотя каждое обращение к нему идёт через блокировку.
 
@@ -119,7 +119,7 @@ final class DownloadStats: @unchecked Sendable {
 
 Result builder представляет собой тип с атрибутом `@resultBuilder`, чьи статические методы `build…` компилятор вызывает, чтобы превратить инструкции замыкания в одно значение. К ним относится и `@ViewBuilder` в SwiftUI. Каждая конструкция управления работает, только если билдер реализует соответствующий метод.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/#q-2604)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/what-is-a-result-builder/)
 
 ### 13. Чем `Sequence` отличается от `Collection` и как заставить свой тип работать в цикле `for-in`?
 
@@ -131,13 +131,13 @@ Result builder представляет собой тип с атрибутом 
 
 `#if` проверяет условие во время компиляции: код в ложной ветке вообще не попадает в бинарник. `if #available` проверяет во время выполнения версию ОС, на которой запущено приложение, а `@available` помечает объявление, чтобы компилятор заставил каждого вызывающего сделать эту проверку.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/#q-62619)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/what-is-the-difference-between-if-available-and-available-in-swift/)
 
 ### 15. Как использовать Objective-C-код из Swift и Swift-код из Objective-C в одном таргете и что не может пересечь эту границу?
 
 Objective-C доступен в Swift через bridging header (в фреймворке через umbrella header). Swift доступен в Objective-C через сгенерированный `YourModule-Swift.h`, но только объявления с `@objc` в подклассах `NSObject` и типы, которые Objective-C умеет представить.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/#q-62622)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/how-do-you-use-objective-c-code-from-swift-and-swift-code-from-objective-c/)
 
 ### 16. Что выведет этот код и почему `map` вызывается чаще, чем можно ожидать?
 
@@ -163,7 +163,7 @@ print(squares.first!)
 
 Стирание типа (type erasure) прячет конкретный тип за обёрткой с фиксированным типом, чтобы разные типы, соответствующие одному протоколу, можно было хранить и передавать как один тип. `AnyPublisher`, `AnySequence`, `AnyHashable` и `AnyView` из SwiftUI относятся к стирающим обёрткам (type erasers).
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/#q-62601)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/what-is-type-erasure/)
 
 ### 18. Как Swift выполняет generic-код и почему параметр `any` может быть медленнее generic-параметра?
 
@@ -175,7 +175,7 @@ print(squares.first!)
 
 Фантомным типом (phantom type) называют generic-параметр, который тип никогда не хранит; он нужен только для того, чтобы компилятор различал в остальном одинаковые значения. `ID<User>` и `ID<Order>` оба оборачивают `String`, но передать один вместо другого уже не получится.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/#q-62618)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/what-is-a-phantom-type/)
 
 ### 20. Что такое typed throws (`throws(MyError)`) и когда использовать их вместо обычного `throws`?
 
@@ -187,7 +187,7 @@ print(squares.first!)
 
 Буфер общий для всех копий, пока кто-то не начнёт писать; перед записью проверка уникальности решает, нужно ли сначала клонировать буфер.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/#q-62604)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/passing-a-big-array-around-in-swift-looks-free/)
 
 ### 22. Найдите баг: очистка копии этого `Playlist` опустошает и оригинал.
 
@@ -234,4 +234,4 @@ struct Playlist {
 
 Property wrapper меняет то, как читается и пишется одно хранимое свойство во время выполнения. Макрос генерирует код во время компиляции и может добавить члены, аксессоры и соответствия протоколам целому объявлению. `@Observable` должен переписать каждое свойство класса и добавить соответствие.
 
-[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/#q-62603)
+[Полный ответ →](https://irbisa.com/ru/topic/swift-advanced/when-do-you-write-a-macro-instead-of-a-property-wrapper/)
